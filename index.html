@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanakrit Nuansuwan — Data Engineering & AI Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #09090B;
+      --bg-surface: #111114;
+      --bg-elevated: #18181D;
+      --bg-white: #FFFFFF;
+      --ink-white: #FAFAFA;
+      --ink-sec: #A1A1AA;
+      --ink-muted: #71717A;
+      --ink-black: #09090B;
+      --border-dark: #22232A;
+      --accent-blue: #60A5FA;
+      --accent-blue-ink: #1D4ED8;
+      --accent-blue-soft: #EEF4FF;
+      --accent-emerald: #34D399;
+      --accent-violet: #A78BFA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-black);
+      background-image: radial-gradient(ellipse 70% 340px at 50% -80px, rgba(59, 130, 246, 0.10), transparent);
+      background-repeat: no-repeat;
+      color: var(--ink-white);
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-sec);
+    }
+
+    .nav-links a:hover { color: var(--ink-white); }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-white);
+      color: var(--ink-black);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 9px;
+      transition: opacity 0.15s ease;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--ink-white);
+      border: 1px solid #32343E;
+      font-weight: 500;
+      font-size: 13px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      transition: border-color 0.15s ease;
+    }
+    .btn-outline:hover { border-color: var(--accent-blue); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 52px 28px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent-blue);
+      background: rgba(96, 165, 250, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .muted-h1 { color: var(--ink-muted); font-weight: 500; }
+
+    .hero-bio {
+      color: var(--ink-sec);
+      font-size: 15px;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Crisp White Secondary Contrast Card */
+    .profile-card {
+      background: var(--bg-white);
+      color: var(--ink-black);
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .profile-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue-ink);
+      text-transform: uppercase;
+    }
+
+    .profile-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .p-stat {
+      background: #F4F5F7;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .p-stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-black);
+    }
+
+    .p-stat-sub {
+      font-size: 11.5px;
+      color: #52525B;
+      margin-top: 2px;
+    }
+
+    .profile-meta {
+      font-size: 12.5px;
+      color: #3F3F46;
+      border-top: 1px solid #E4E4E7;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      margin-top: 44px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Featured Case Study */
+    .featured-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge-emerald {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-blue {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent-blue);
+      background: rgba(96, 165, 250, 0.11);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .featured-title {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .featured-desc {
+      color: var(--ink-sec);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Clean Pipeline Architecture Flow */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .arch-node {
+      background: var(--bg-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 11px;
+      padding: 13px 14px;
+    }
+
+    .arch-node.highlight {
+      background: var(--bg-white);
+      color: var(--ink-black);
+      border-color: var(--bg-white);
+    }
+
+    .arch-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .arch-node.highlight .arch-step { color: var(--accent-blue-ink); }
+
+    .arch-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .arch-detail {
+      font-size: 11.5px;
+      color: var(--ink-sec);
+      line-height: 1.45;
+    }
+
+    .arch-node.highlight .arch-detail { color: #3F3F46; }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .metric-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: var(--ink-white);
+      margin-bottom: 2px;
+    }
+
+    .metric-pill span {
+      font-size: 11.5px;
+      color: var(--ink-sec);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-sec);
+      background: var(--bg-black);
+      border: 1px solid var(--border-dark);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    /* Project Grid (3 Secondary Projects) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .proj-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .proj-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 8px 0 8px;
+    }
+
+    .proj-desc {
+      font-size: 13px;
+      color: var(--ink-sec);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .proj-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.2px;
+      color: #D4D4D8;
+      margin-bottom: 14px;
+    }
+
+    .proj-bullets li::before {
+      content: "• ";
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .proj-links {
+      display: flex;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .proj-links a { color: var(--accent-blue); }
+    .proj-links a:hover { text-decoration: underline; }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .skill-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .skill-cat {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .skill-list {
+      font-size: 13px;
+      color: #D4D4D8;
+      line-height: 1.75;
+    }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .arch-flow, .highlights-grid, .projects-grid, .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 30px; }
+    }
+
+    /* Clean Print / PDF Mode */
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      body {
+        background: #09090B !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-size: 12px;
+      }
+      .topbar { position: static; }
+      .nav-links { display: none; }
+      .container { padding: 18px 8px 10px; }
+      .hero { grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 20px; }
+      h1 { font-size: 26px; }
+      .hero-bio { font-size: 12.5px; margin-bottom: 14px; }
+      .section-head { margin-top: 20px; margin-bottom: 12px; }
+      .featured-card { padding: 18px 20px; page-break-inside: avoid; }
+      .arch-flow { grid-template-columns: repeat(4, 1fr); }
+      .highlights-grid { grid-template-columns: repeat(3, 1fr); }
+      .projects-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; page-break-inside: avoid; }
+      .proj-card { padding: 14px; }
+      .skills-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; page-break-inside: avoid; }
+      .skill-box { padding: 12px; }
+      footer { margin-top: 20px; padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Thanakrit Nuansuwan</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#featured">Featured Case Study</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="https://github.com/Ninnjoes" target="_blank" class="btn-white">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Chulalongkorn University · CEDT Year 1</div>
+        <h1>
+          Data Engineering &amp; AI Analytics.<br />
+          <span class="muted-h1">Turning messy raw data into reliable business decisions.</span>
+        </h1>
+        <p class="hero-bio">
+          First-year <strong>Computer Engineering &amp; Digital Technology (CEDT)</strong> student building
+          idempotent Medallion Lakehouse ETL pipelines, structured LLM extraction workflows, and
+          executive Wealth / BI analytics.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-white" href="https://github.com/Ninnjoes/enterprise-banking-lakehouse-etl" target="_blank">View Flagship Lakehouse Repo ↗</a>
+          <a class="btn-outline" href="mailto:Ninnjoesss@gmail.com">Ninnjoesss@gmail.com</a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div class="profile-card-label">Candidate Snapshot</div>
+        <div class="profile-stat-grid">
+          <div class="p-stat">
+            <div class="p-stat-val">4</div>
+            <div class="p-stat-sub">Public Production Repos</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-val">7 / 7</div>
+            <div class="p-stat-sub">Automated ETL Tests Passed</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-val">Bronze→Gold</div>
+            <div class="p-stat-sub">Medallion + Quarantine</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-val">Live AI</div>
+            <div class="p-stat-sub">Gemini + Streamlit App</div>
+          </div>
+        </div>
+        <div class="profile-meta">
+          <div><strong>Education:</strong> B.Eng. CEDT, Chulalongkorn University (2025–2029)</div>
+          <div><strong>GitHub:</strong> github.com/Ninnjoes · <strong>Location:</strong> Bangkok, Thailand</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Featured Flagship Case Study -->
+    <div class="section-head" id="featured">
+      <h2 class="section-title">Featured Case Study</h2>
+      <span class="section-sub">Medallion Lakehouse · Data Governance · Smart RM AI Queue</span>
+    </div>
+
+    <article class="featured-card">
+      <div class="card-top">
+        <span class="badge-emerald">Flagship Project · 7 / 7 Unit Tests Passing</span>
+        <span class="badge-blue">Python · SQL · DuckDB · Parquet · PySpark · Airflow</span>
+      </div>
+      <h3 class="featured-title">Enterprise Banking Lakehouse ETL &amp; Smart RM Wealth Workbench</h3>
+      <p class="featured-desc">
+        Designed an end-to-end, idempotent banking data lakehouse that ingests raw multi-day transaction drops,
+        enforces Data Governance &amp; Referential Integrity, maintains <strong>SCD Type 2</strong> historical wealth tier accuracy,
+        detects <strong>AML structuring fraud</strong>, and outputs a prioritized <strong>Smart RM Action Queue JSON</strong> for Relationship Managers and AI workflow agents.
+      </p>
+
+      <div class="arch-flow">
+        <div class="arch-node">
+          <div class="arch-step">01 · BRONZE</div>
+          <div class="arch-name">Raw Landing CSVs</div>
+          <div class="arch-detail">Multi-day transactions, branch master, &amp; SCD Type 2 customer upgrade history.</div>
+        </div>
+        <div class="arch-node">
+          <div class="arch-step">02 · SILVER + DQ</div>
+          <div class="arch-name">Clean &amp; Quarantine</div>
+          <div class="arch-detail">ROW_NUMBER() dedup, FK checks, Quarantine Parquet + dq_audit_report.json.</div>
+        </div>
+        <div class="arch-node">
+          <div class="arch-step">03 · GOLD MARTS</div>
+          <div class="arch-name">Star Schema &amp; AML</div>
+          <div class="arch-detail">Daily KPIs, SCD Type 2 Point-in-Time Revenue &amp; Same-Day AML Velocity Alerts.</div>
+        </div>
+        <div class="arch-node highlight">
+          <div class="arch-step">04 · SMART RM AI</div>
+          <div class="arch-name">Wealth Action Queue</div>
+          <div class="arch-detail">Prioritizes P1 AML holds, P2 Dormant Platinum VIPs &amp; Tier Upgrade briefings.</div>
+        </div>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="metric-pill">
+          <strong>81.25% DQ Pass Rate Audited</strong>
+          <span>18 Raw → 2 Deduped → 13 Silver + 3 Quarantined (NULL ID, &le;0 THB, Orphan FK)</span>
+        </div>
+        <div class="metric-pill">
+          <strong>100% Double-Run Idempotent</strong>
+          <span>Verified automated overwrite across Airflow retries &amp; backfills</span>
+        </div>
+        <div class="metric-pill">
+          <strong>PySpark + Airflow DAG Ready</strong>
+          <span>Broadcast Join distributed job + Cron DAG with 75% DQ SLA gate</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="chip-row">
+          <span class="tech-chip">Python</span>
+          <span class="tech-chip">SQL Window Functions</span>
+          <span class="tech-chip">SCD Type 2</span>
+          <span class="tech-chip">DuckDB &amp; Parquet</span>
+          <span class="tech-chip">PySpark</span>
+          <span class="tech-chip">Apache Airflow</span>
+        </div>
+        <a class="btn-white" href="https://github.com/Ninnjoes/enterprise-banking-lakehouse-etl" target="_blank">Inspect Code on GitHub ↗</a>
+      </div>
+    </article>
+
+    <!-- Other Production Projects -->
+    <div class="section-head" id="projects">
+      <h2 class="section-title">Additional Engineering &amp; AI Projects</h2>
+      <span class="section-sub">All Live &amp; Open-Source on GitHub</span>
+    </div>
+
+    <section class="projects-grid">
+      <article class="proj-card">
+        <div>
+          <span class="badge-blue">AI Pipeline &amp; BI</span>
+          <h3 class="proj-title">AI Product Spec Extractor &amp; Market Analytics</h3>
+          <p class="proj-desc">
+            Transforms unstructured e-commerce product titles into structured specs using <strong>Google Gemini API</strong> &amp; <strong>Pydantic</strong> schema validation.
+          </p>
+          <ul class="proj-bullets">
+            <li>Batch LLM extraction (batch size 20) with retry logic &amp; strict JSON schema enforcement.</li>
+            <li>Exports formatted multi-sheet Excel analytics via Pandas &amp; OpenPyXL.</li>
+            <li>Interactive live Streamlit + Plotly dashboard for real-time brand &amp; price filtering.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="tech-chip">Gemini API</span>
+            <span class="tech-chip">Pydantic</span>
+            <span class="tech-chip">Streamlit</span>
+            <span class="tech-chip">Plotly</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/Ninnjoes/ai-product-spec-extractor" target="_blank">GitHub Repo ↗</a>
+            <a href="https://ai-appuct-spec-extractor-vi6rt6iwmnjgmaqfv9bwtu.streamlit.app/" target="_blank">Live Demo ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div>
+          <span class="badge-blue">Data Extraction &amp; RPA</span>
+          <h3 class="proj-title">Automated Web Scraping Pipelines</h3>
+          <p class="proj-desc">
+            Production Python ingestion pipelines extracting structured business datasets from both static HTML and dynamic JavaScript sites.
+          </p>
+          <ul class="proj-bullets">
+            <li>Deep multi-page scraping with BeautifulSoup4, pagination, timeouts &amp; polite rate-limiting.</li>
+            <li>Dynamic JS automation using Playwright headless Chromium with event-driven waits.</li>
+            <li>Regex sanitization (`re.sub`) &amp; automated Pandas multi-sheet BI Excel reports.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="tech-chip">Playwright</span>
+            <span class="tech-chip">BeautifulSoup4</span>
+            <span class="tech-chip">Pandas</span>
+            <span class="tech-chip">Regex</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/Ninnjoes/python-web-scraping-pipelines" target="_blank">GitHub Repo ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div>
+          <span class="badge-blue">Machine Learning</span>
+          <h3 class="proj-title">Data Science &amp; ML Classification Portfolio</h3>
+          <p class="proj-desc">
+            End-to-end predictive modeling workflows emphasizing exploratory analysis, disciplined feature engineering, and cross-validation.
+          </p>
+          <ul class="proj-bullets">
+            <li>Extracted title-based demographic features to impute missing values accurately.</li>
+            <li>Evaluated models using Stratified 5-Fold Cross Validation to prevent leakage.</li>
+            <li>Random Forest achieved <strong>83.28% (&plusmn;0.74%)</strong> accuracy (+4.6% over baseline).</li>
+          </ul>
+        </div>
+        <div>
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="tech-chip">Scikit-Learn</span>
+            <span class="tech-chip">Pandas</span>
+            <span class="tech-chip">Seaborn</span>
+            <span class="tech-chip">Cross-Val</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/Ninnjoes/data-science-portfolio" target="_blank">GitHub Repo ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Technical Skills -->
+    <div class="section-head" id="skills">
+      <h2 class="section-title">Technical Stack</h2>
+      <span class="section-sub">Data Engineering · Analytics · AI Automation</span>
+    </div>
+
+    <section class="skills-grid">
+      <div class="skill-box">
+        <div class="skill-cat">Languages &amp; SQL</div>
+        <div class="skill-list">
+          Python 3 · ANSI SQL<br />
+          Window Functions &amp; CTEs<br />
+          Query Optimization<br />
+          HTML / CSS / JS
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-cat">Data Engineering</div>
+        <div class="skill-list">
+          Medallion ETL / ELT<br />
+          DuckDB · Parquet · Pandas<br />
+          Star Schema &amp; SCD Type 2<br />
+          PySpark · Apache Airflow
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-cat">AI &amp; Analytics</div>
+        <div class="skill-list">
+          Google Gemini API<br />
+          Pydantic JSON Schemas<br />
+          Streamlit · Plotly · Excel BI<br />
+          Playwright · Scikit-Learn
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-cat">Cloud &amp; Governance</div>
+        <div class="skill-list">
+          Data Quality &amp; Quarantine<br />
+          Idempotent Pipelines<br />
+          AWS / GCP / Azure Concepts<br />
+          Git · GitHub · Unit Testing
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Thanakrit Nuansuwan</strong> · B.Eng. Computer Engineering &amp; Digital Technology (CEDT), Chulalongkorn University</div>
+      <div>Ninnjoesss@gmail.com · github.com/Ninnjoes</div>
+    </footer>
+  </main>
+</body>
+</html>
