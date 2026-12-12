@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thanakrit Nuansuwan — Full-Stack, Data & AI Engineer</title>
-  <meta name="description" content="Thanakrit Nuansuwan — Computer Engineering & Digital Technology (CEDT) student at Chulalongkorn University building full-stack applications, data lakehouse pipelines, and applied AI systems." />
+  <title>Thanakrit Nuansuwan — Data Engineering &amp; Applied AI | Chulalongkorn University</title>
+  <meta name="description" content="Thanakrit Nuansuwan — Computer Engineering & Digital Technology (CEDT) undergraduate at Chulalongkorn University specializing in Data Engineering, Medallion Lakehouse ETL, and Applied AI." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a' stroke='%232e2e2e' stroke-width='1.5'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='ui-monospace,Menlo,monospace' font-weight='700' font-size='13' fill='%23ededed'%3ETN%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -13,7 +14,7 @@
     [data-theme="dark"] {
       --bg: #0a0a0a;
       --bg-subtle: #111111;
-      --bg-panel: #141414;
+      --bg-panel: #151515;
       --bg-code: #0d0d0d;
       --fg: #ededed;
       --fg-sec: #a1a1a1;
@@ -60,6 +61,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -70,6 +72,7 @@
       font-size: 14.5px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -82,7 +85,7 @@
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* Navigation */
+    /* Sticky Navigation */
     .nav {
       position: sticky;
       top: 0;
@@ -94,13 +97,14 @@
     }
 
     .nav-inner {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 0 24px;
-      height: 52px;
+      height: 53px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .nav-id {
@@ -108,21 +112,32 @@
       font-size: 13px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-id .prompt {
       color: var(--fg-muted);
     }
 
+    .nav-id .id-short {
+      display: none;
+    }
+
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       font-size: 13px;
       color: var(--fg-sec);
+      flex-shrink: 0;
+    }
+
+    .nav-right a {
+      white-space: nowrap;
     }
 
     .nav-right a:hover {
@@ -139,6 +154,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       cursor: pointer;
       transition: border-color 0.15s ease, color 0.15s ease;
     }
@@ -148,9 +164,13 @@
       border-color: var(--fg-muted);
     }
 
+    .theme-btn svg[hidden] {
+      display: none;
+    }
+
     /* Main Shell */
     .shell {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 56px 24px 88px;
     }
@@ -195,6 +215,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--bg-subtle);
+      white-space: nowrap;
     }
 
     .status-dot {
@@ -202,10 +223,11 @@
       height: 6px;
       border-radius: 50%;
       background: var(--accent-green);
+      flex-shrink: 0;
     }
 
     .bio {
-      max-width: 690px;
+      max-width: 700px;
       color: var(--fg-sec);
       font-size: 14.75px;
       line-height: 1.68;
@@ -236,6 +258,7 @@
       border-radius: 6px;
       border: 1px solid var(--contrast-bg);
       cursor: pointer;
+      white-space: nowrap;
       transition: opacity 0.15s ease;
     }
 
@@ -256,6 +279,7 @@
       border: 1px solid var(--border-strong);
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -264,16 +288,16 @@
       background: var(--bg-panel);
     }
 
-    .meta-inline {
+    .sec-note {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--fg-muted);
-      margin-left: 6px;
     }
 
-    /* Section Headers */
+    /* Anchored Sections — offset accounts for 53px sticky nav + breathing room */
     .sec {
       padding-top: 44px;
+      scroll-margin-top: 64px;
     }
 
     .sec-bar {
@@ -306,6 +330,7 @@
     /* Filter Tabs */
     .filter-group {
       display: inline-flex;
+      flex-wrap: wrap;
       border: 1px solid var(--border);
       border-radius: 6px;
       overflow: hidden;
@@ -321,6 +346,7 @@
       font-size: 11.5px;
       padding: 5px 11px;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.12s ease, color 0.12s ease;
     }
 
@@ -350,6 +376,7 @@
       border-radius: 6px;
       background: var(--bg-subtle);
       overflow: hidden;
+      min-width: 0;
       transition: border-color 0.15s ease;
     }
 
@@ -394,6 +421,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .ci-status {
@@ -404,6 +432,7 @@
       padding: 2px 8px;
       border-radius: 4px;
       background: color-mix(in srgb, var(--accent-green) 8%, transparent);
+      white-space: nowrap;
     }
 
     .ext-link {
@@ -414,6 +443,7 @@
       background: var(--bg);
       padding: 3px 9px;
       border-radius: 4px;
+      white-space: nowrap;
       transition: border-color 0.15s ease;
     }
 
@@ -430,6 +460,7 @@
     .tab-strip {
       display: flex;
       gap: 0;
+      overflow-x: auto;
       border-bottom: 1px solid var(--border);
       background: var(--bg);
       padding: 0 20px;
@@ -444,6 +475,7 @@
       font-size: 11.5px;
       padding: 8px 12px 7px;
       cursor: pointer;
+      white-space: nowrap;
       transition: color 0.12s ease;
     }
 
@@ -459,6 +491,7 @@
 
     .repo-body {
       padding: 18px 20px;
+      min-width: 0;
     }
 
     .tab-pane {
@@ -514,6 +547,8 @@
       border: 1px solid var(--border);
       padding: 1px 5px;
       border-radius: 3px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .code-block {
@@ -532,6 +567,20 @@
     .code-block .c-kw { color: var(--accent-blue); }
     .code-block .c-ok { color: var(--accent-green); }
 
+    .preview-frame {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--bg-code);
+      margin-bottom: 14px;
+    }
+
+    .preview-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     .tag-row {
       display: flex;
       flex-wrap: wrap;
@@ -544,11 +593,11 @@
       color: var(--fg-sec);
       background: var(--tag-bg);
       border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 2.5px 8.5px;
       border-radius: 4px;
     }
 
-    /* 2-Column Split Grid for Compact Repos */
+    /* 2-Column Split Grid for Projects 3 & 4 — Top-aligned body + Bottom-pinned tags */
     .repo-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -558,7 +607,17 @@
     .repo-split .repo-panel {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+    }
+
+    .repo-split .repo-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .repo-split .tag-row {
+      margin-top: auto;
+      padding-top: 4px;
     }
 
     /* Ledger Table (Awards & Hackathons) */
@@ -606,12 +665,13 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--fg-muted);
-      width: 64px;
+      width: 58px;
       white-space: nowrap;
     }
 
     .col-award {
-      width: 185px;
+      width: 162px;
+      white-space: nowrap;
     }
 
     .award-tag {
@@ -624,6 +684,7 @@
       border: 1px solid var(--border-strong);
       color: var(--fg);
       background: var(--bg);
+      white-space: nowrap;
     }
 
     .award-tag.gold {
@@ -654,10 +715,11 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
       color: var(--fg-muted);
-      width: 170px;
+      width: 215px;
+      white-space: nowrap;
     }
 
-    /* Education & Stack Table */
+    /* Education & Stack Key-Value Blocks */
     .kv-block {
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -667,7 +729,7 @@
 
     .kv-row {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 230px 1fr;
       border-bottom: 1px solid var(--border);
     }
 
@@ -704,6 +766,12 @@
       margin-bottom: 4px;
     }
 
+    .edu-note {
+      font-size: 12.5px;
+      margin-top: 4px;
+      color: var(--fg-muted);
+    }
+
     .gpa-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
@@ -712,6 +780,24 @@
       border: 1px solid var(--border-strong);
       padding: 1px 8px;
       border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-pills .tag {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      color: var(--fg);
+    }
+
+    .stack-pills.familiar .tag {
+      color: var(--fg-sec);
+      background: transparent;
     }
 
     /* Footer */
@@ -733,9 +819,45 @@
       color: var(--fg);
     }
 
+    /* Tablet & Mobile Responsive Rules (390px – 780px) */
     @media screen and (max-width: 780px) {
+      .nav-inner {
+        padding: 0 16px;
+        gap: 12px;
+      }
+      .nav-id .id-full {
+        display: none;
+      }
+      .nav-id .id-short {
+        display: inline;
+      }
+      .nav-right {
+        gap: 12px;
+        font-size: 12.5px;
+      }
+      .nav-right a.hide-sm {
+        display: none;
+      }
+      .shell {
+        padding: 36px 16px 64px;
+      }
+      h1 {
+        font-size: 24px;
+      }
       .repo-split {
         grid-template-columns: 1fr;
+      }
+      .repo-meta-right {
+        flex-shrink: 1;
+        min-width: 0;
+      }
+      .repo-header,
+      .repo-body {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .tab-strip {
+        padding: 0 15px;
       }
       .kv-row {
         grid-template-columns: 1fr;
@@ -743,21 +865,87 @@
       .kv-key {
         border-right: none;
         border-bottom: 1px solid var(--border);
-        padding: 10px 16px;
+        padding: 10px 15px;
       }
-      .col-org {
+      .kv-val {
+        padding: 12px 15px;
+      }
+
+      /* Stacked Mobile Card Layout for #awards Table */
+      .ledger-table,
+      .ledger-table tbody {
+        display: block;
+        width: 100%;
+      }
+      .ledger-table thead {
         display: none;
       }
-      .nav-right a.hide-sm {
-        display: none;
+      .ledger-table tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+        padding: 14px 15px;
+        border-bottom: 1px solid var(--border);
+      }
+      .ledger-table tr:last-child {
+        border-bottom: none;
+      }
+      .ledger-table td {
+        display: block;
+        padding: 0;
+        border-bottom: none;
+        width: auto;
+      }
+      .ledger-table td.col-year {
+        order: 1;
+        width: auto;
+        font-weight: 600;
+      }
+      .ledger-table td.col-award {
+        order: 2;
+        width: auto;
+      }
+      .ledger-table td.col-org {
+        order: 3;
+        width: auto;
+        margin-left: auto;
+        font-size: 11px;
+        white-space: normal;
+        text-align: right;
+      }
+      .ledger-table td.col-scope {
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+        margin-top: 4px;
       }
     }
 
-    /* Print / PDF Mode — Clean 2-Page Full-Stack Engineering Dossier */
+    @media screen and (max-width: 430px) {
+      .filter-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .filter-btn {
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+      }
+      .filter-btn:nth-child(2) {
+        border-right: none;
+      }
+      .filter-btn:nth-child(3),
+      .filter-btn:nth-child(4) {
+        border-bottom: none;
+      }
+    }
+
+    /* Print / PDF Mode — Clean 2-Page Engineering Dossier */
     @media print {
       @page {
         size: A4;
-        margin: 8mm 10mm;
+        margin: 6.5mm 9mm;
       }
       :root, [data-theme="dark"], [data-theme="light"] {
         --bg: #ffffff !important;
@@ -777,8 +965,8 @@
         --accent-amber: #b45309 !important;
       }
       body {
-        font-size: 8.8pt;
-        line-height: 1.35;
+        font-size: 8.1pt;
+        line-height: 1.3;
       }
       .nav, .filter-group, .tab-strip, #copy-email-btn {
         display: none !important;
@@ -788,67 +976,72 @@
         max-width: 100%;
       }
       .intro {
-        padding-bottom: 10px;
+        padding-bottom: 7px;
       }
       .intro-top {
-        margin-bottom: 6px;
+        margin-bottom: 4px;
       }
       h1 {
-        font-size: 17pt;
+        font-size: 15.5pt;
       }
       .role-line {
-        font-size: 8.6pt;
+        font-size: 8.1pt;
+        margin-top: 2px;
       }
       .bio {
-        font-size: 8.6pt;
-        line-height: 1.42;
-        margin-bottom: 8px;
+        font-size: 8pt;
+        line-height: 1.35;
+        margin-bottom: 6px;
         max-width: 100%;
       }
       .btn-primary, .btn-secondary {
-        padding: 4px 10px;
-        font-size: 8.2pt;
+        padding: 3px 9px;
+        font-size: 7.8pt;
       }
       .sec {
-        padding-top: 10px;
+        padding-top: 7px;
       }
       .sec-bar {
-        margin-bottom: 6px;
+        margin-bottom: 4px;
       }
       h2 {
-        font-size: 11pt;
+        font-size: 10pt;
       }
       .repo-stack {
-        gap: 8px;
+        gap: 6px;
       }
       .repo-header {
-        padding: 7px 12px;
+        padding: 5px 10px;
       }
       .repo-title {
-        font-size: 10.2pt;
+        font-size: 9.4pt;
       }
       .repo-path {
-        font-size: 8pt;
-        margin-bottom: 1px;
+        font-size: 7.5pt;
+        margin-bottom: 0;
       }
       .repo-body {
-        padding: 8px 12px;
+        padding: 6px 10px;
       }
       .repo-summary {
-        font-size: 8.4pt;
-        margin-bottom: 5px;
+        font-size: 7.85pt;
+        margin-bottom: 4px;
       }
       .spec-list {
-        font-size: 8.2pt;
-        gap: 3px;
-        margin-bottom: 7px;
+        font-size: 7.65pt;
+        gap: 2px;
+        margin-bottom: 5px;
       }
-      .spec-list code, .tag {
-        font-size: 7.6pt;
+      .spec-list code, .tag, .stack-pills .tag {
+        font-size: 7.1pt;
+        padding: 1px 5px;
+      }
+      .tag-row, .stack-pills {
+        gap: 4px;
       }
       .repo-split {
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        gap: 6px;
       }
       .repo-panel {
         break-inside: avoid;
@@ -861,44 +1054,52 @@
         padding-top: 0;
       }
       .ledger-table th {
-        padding: 5px 8px;
-        font-size: 7.5pt;
+        padding: 3.5px 7px;
+        font-size: 7pt;
       }
       .ledger-table td {
-        padding: 3.8px 8px;
-        font-size: 7.9pt;
-      }
-      .col-award {
-        width: 122px;
-      }
-      .col-org {
-        width: 128px;
+        padding: 2.9px 7px;
         font-size: 7.5pt;
       }
+      .col-year {
+        width: 42px;
+        font-size: 7.4pt;
+      }
+      .col-award {
+        width: 108px;
+      }
+      .col-org {
+        width: 145px;
+        font-size: 7.1pt;
+      }
       .award-tag {
-        font-size: 7.2pt;
-        padding: 1px 5px;
-        white-space: nowrap;
+        font-size: 6.9pt;
+        padding: 1px 4.5px;
       }
       .comp-title {
-        font-size: 8.2pt;
-        margin-bottom: 1px;
+        font-size: 7.8pt;
+        margin-bottom: 0.5px;
       }
       .comp-desc {
-        font-size: 7.65pt;
-        line-height: 1.28;
+        font-size: 7.25pt;
+        line-height: 1.24;
       }
       .kv-row {
         grid-template-columns: 145px 1fr;
       }
+      .kv-key, .kv-val, .edu-note {
+        font-size: 7.5pt;
+      }
       .kv-key, .kv-val {
-        padding: 4.2px 10px;
-        font-size: 7.9pt;
+        padding: 4px 8px;
+      }
+      .gpa-badge {
+        font-size: 7pt;
       }
       footer {
-        margin-top: 8px;
-        padding-top: 6px;
-        font-size: 7.6pt;
+        margin-top: 6px;
+        padding-top: 5px;
+        font-size: 7.2pt;
       }
     }
   </style>
@@ -907,18 +1108,21 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="#" class="nav-id">
-        <span class="prompt">~/</span><span>thanakrit.nuansuwan</span>
+        <span class="prompt">~/</span><span class="id-full">thanakrit.nuansuwan</span><span class="id-short">thanakrit</span>
       </a>
       <nav class="nav-right">
         <a href="#work">work</a>
         <a href="#awards">awards</a>
         <a href="#education" class="hide-sm">education</a>
         <a href="#stack" class="hide-sm">stack</a>
-        <a href="https://github.com/Ninnjoes" target="_blank" rel="noopener">github ↗</a>
+        <a href="https://github.com/Ninnjoes" target="_blank" rel="noopener">github&nbsp;&#8599;</a>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle Dark / Light Theme">
-          <svg id="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg id="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
       </nav>
@@ -931,27 +1135,28 @@
       <div class="intro-top">
         <div>
           <h1>Thanakrit Nuansuwan</h1>
-          <div class="role-line">Full-Stack, Data &amp; AI Engineering · CEDT @ Chulalongkorn University</div>
+          <div class="role-line">Data Engineering &amp; Applied AI &middot; CEDT @ Chulalongkorn University</div>
         </div>
         <div class="status-indicator">
           <span class="status-dot"></span>
-          <span>Available for 2026 Internships · BKK</span>
+          <span>Available for Summer 2026 Internships &middot; BKK</span>
         </div>
       </div>
 
       <p class="bio">
-        First-year <strong>Computer Engineering and Digital Technology (CEDT)</strong> student building end-to-end web &amp; BI applications, idempotent data lakehouse pipelines, and structured LLM automation tools. National software competition awardee (<strong>NSC 2025 Project Lead</strong>), <strong>2&times; 1st Place</strong> winner in web engineering &amp; robotics control, and <strong>Top-10 / Top-15</strong> finisher across national AI, Big Data, and smart-transit hackathons.
+        First-year <strong>Computer Engineering &amp; Digital Technology (CEDT)</strong> student building idempotent Medallion Lakehouse pipelines, strictly typed LLM extraction systems, and leakage-free analytical models. National software competition awardee (<strong>NSC 2025 Project Lead</strong>), <strong>2&times; 1st Place</strong> winner in web engineering &amp; embedded control, and <strong>Top-10 / Top-15</strong> finisher across national Big Data, AI, and smart-transit hackathons.
       </p>
 
       <div class="action-row">
-        <a class="btn-primary" href="https://github.com/Ninnjoes" target="_blank" rel="noopener">
-          github.com/Ninnjoes ↗
+        <a class="btn-primary" href="Thanakrit_Nuansuwan_Resume.pdf" download="Thanakrit_Nuansuwan_Resume.pdf">
+          Resume (PDF) &darr;
         </a>
-        <button class="btn-secondary" id="copy-email-btn" type="button" data-email="Ninnjoesss@gmail.com">
-          <span id="copy-email-label">Copy Ninnjoesss@gmail.com</span>
+        <a class="btn-secondary" href="https://github.com/Ninnjoes" target="_blank" rel="noopener">
+          GitHub &#8599;
+        </a>
+        <button class="btn-secondary" id="copy-email-btn" type="button" data-email="ninnjoesss@gmail.com">
+          <span id="copy-email-label">Copy ninnjoesss@gmail.com</span>
         </button>
-        <a class="btn-secondary" href="mailto:Ninnjoesss@gmail.com">Email ↗</a>
-        <span class="meta-inline">GPAX 3.44 (HS) · Sem 1 Pending</span>
       </div>
     </section>
 
@@ -965,22 +1170,22 @@
         <div class="filter-group" role="tablist" aria-label="Filter projects">
           <button class="filter-btn active" data-filter="all" type="button">all [4]</button>
           <button class="filter-btn" data-filter="data" type="button">data / lakehouse</button>
-          <button class="filter-btn" data-filter="fullstack" type="button">fullstack / ai</button>
+          <button class="filter-btn" data-filter="ai" type="button">applied ai / bi</button>
           <button class="filter-btn" data-filter="ml" type="button">scraping / ml</button>
         </div>
       </div>
 
       <div class="repo-stack">
         <!-- Project 1: Flagship Banking Lakehouse -->
-        <article class="repo-panel" data-cat="data fullstack">
+        <article class="repo-panel" data-cat="data ai">
           <div class="repo-header">
             <div>
               <div class="repo-path">Ninnjoes / <span>enterprise-banking-lakehouse-etl</span></div>
               <h3 class="repo-title">Enterprise Banking Lakehouse ETL &amp; Smart RM Wealth Workbench</h3>
             </div>
             <div class="repo-meta-right">
-              <span class="ci-status">● 7/7 tests passing</span>
-              <a class="ext-link" href="https://github.com/Ninnjoes/enterprise-banking-lakehouse-etl" target="_blank" rel="noopener">source ↗</a>
+              <span class="ci-status">&#9679; 8/8 tests &middot; 500K rows / 0.41s</span>
+              <a class="ext-link" href="https://github.com/Ninnjoes/enterprise-banking-lakehouse-etl" target="_blank" rel="noopener">source &#8599;</a>
             </div>
           </div>
 
@@ -993,50 +1198,55 @@
           <div class="repo-body">
             <div class="tab-pane active" id="p1-overview">
               <p class="repo-summary">
-                Idempotent <strong>Medallion Lakehouse (Bronze &rarr; Silver + Quarantine &rarr; Gold)</strong> engineered for banking transaction processing, historical wealth-tier attribution, AML structuring detection, and automated Relationship Manager (RM) action queues.
+                Idempotent <strong>Medallion Lakehouse (Bronze &rarr; Silver + Quarantine &rarr; Gold)</strong> benchmarked at <strong>500,000 synthetic banking transactions in 0.41s (1.21M rows/sec)</strong> on DuckDB Parquet, supporting historical wealth-tier attribution, AML velocity alerts, and Relationship Manager (RM) action queues.
               </p>
               <ul class="spec-list">
-                <li><strong>Governance &amp; Quarantine:</strong> Deduplicates late-arriving drops via <code>ROW_NUMBER()</code> and routes corrupt or orphan-FK records into <code>quarantine_transactions.parquet</code> with an automated <code>dq_audit_report.json</code> (81.25% audited pass rate).</li>
-                <li><strong>Dimensional Modeling &amp; Compliance:</strong> Implements <strong>SCD Type 2 Point-in-Time joins</strong> across mid-month customer tier upgrades and flags same-day AML structuring velocity (&ge;2 txns &amp; &ge;250,000 THB/day).</li>
-                <li><strong>Smart RM AI Queue &amp; Scale:</strong> Generates <code>rm_ai_briefing.json</code> prioritizing P1 compliance holds and P2 dormant VIP outreach; ships with a distributed <strong>PySpark Broadcast Join</strong> job, an <strong>Apache Airflow DAG</strong>, and 7 double-run idempotency unit tests.</li>
+                <li><strong>Governance &amp; Quarantine:</strong> Deduplicates late-arriving updates via <code>ROW_NUMBER()</code> and routes corrupt or orphan-FK rows into <code>data/quarantine/quarantine_transactions.parquet</code> with an automated <code>dq_audit_report.json</code> (<strong>98.02%</strong> post-dedup DQ pass rate at 500K scale; <strong>81.25%</strong> on the 18-row edge-case unit fixture: 16 unique &rarr; 13 valid + 3 quarantined).</li>
+                <li><strong>Half-Open SCD Type 2 &amp; AML Compliance:</strong> Implements strict <code>[valid_from, valid_to)</code> Point-in-Time joins preventing upgrade-day double-counting across 12,500 tier intervals, alongside same-day AML structuring triggers (&ge;2 txns &amp; &ge;250,000 THB/day).</li>
+                <li><strong>Smart RM Queue &amp; Orchestration:</strong> Emits <code>rm_ai_briefing.json</code> prioritizing P1 compliance holds and P2 dormant VIP outreach; ships with a distributed <strong>PySpark Broadcast Join</strong> job, an <strong>Apache Airflow DAG</strong> (75% DQ SLA gate), and 8/8 unit &amp; double-run idempotency tests.</li>
               </ul>
             </div>
 
             <div class="tab-pane" id="p1-arch">
-<pre class="code-block"><span class="c-muted"># Medallion Dataflow &amp; Audited Row Accounting</span>
-data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
+<pre class="code-block"><span class="c-muted"># Medallion Dataflow (500K Scale Benchmark &amp; 18-Row Unit Fixture)</span>
+data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
   │
-  ├─► [Dedup: ROW_NUMBER() OVER (PARTITION BY txn_id)] ──► 16 unique records
+  ├─► [Dedup: ROW_NUMBER() OVER (PARTITION BY txn_id ORDER BY ingested_at DESC)]
+  │     └── 485,000 unique events (15,000 late duplicates removed) | fixture: 16 unique
   │
-  ├─► <span class="c-ok">data/silver/transactions_clean.parquet</span>          ──► 13 valid rows (81.25% DQ pass)
-  ├─► data/quarantine/transactions_rejected.parquet   ──►  3 isolated (NULL ID, &lt;=0 THB, Orphan FK)
+  ├─► <span class="c-ok">data/silver/silver_transactions.parquet</span>
+  │     └── 475,414 valid rows (98.02% DQ pass) | fixture: 13 valid (81.25% post-dedup)
+  ├─► data/quarantine/quarantine_transactions.parquet
+  │     └──   9,586 isolated (NULL ID, &lt;=0 THB, Orphan FK) | fixture: 3 quarantined
   │
   └─► <span class="c-kw">data/gold/</span>
-        ├── gold_daily_branch_kpi.parquet             ──► Star Schema executive mart
-        ├── gold_tier_revenue_scd2.parquet            ──► Point-in-Time historical tier attribution
-        ├── gold_aml_structuring_alerts.parquet       ──► Compliance velocity triggers
-        └── rm_ai_briefing.json                       ──► Structured payload for RM UI &amp; AI agents</pre>
+        ├── gold_daily_kpi.parquet              ──► Star Schema executive KPI mart
+        ├── gold_scd2_tier_revenue.parquet      ──► Half-open [valid_from, valid_to) revenue
+        ├── gold_aml_velocity_alerts.parquet    ──► 421 high-velocity structuring flags
+        └── rm_ai_briefing.json                 ──► Prioritized RM &amp; AI workflow payload</pre>
             </div>
 
             <div class="tab-pane" id="p1-sql">
-<pre class="code-block"><span class="c-muted">-- SCD Type 2 Point-in-Time Join: attributes each txn to exact historical wealth tier</span>
+<pre class="code-block"><span class="c-muted">-- Half-open interval [valid_from, valid_to) prevents upgrade-day double-counting</span>
+<span class="c-muted">-- when closed historical row valid_to equals upgraded row valid_from.</span>
 <span class="c-kw">SELECT</span>
-    h.tier,
-    <span class="c-kw">COUNT</span>(t.txn_id) <span class="c-kw">AS</span> txn_count,
-    <span class="c-kw">SUM</span>(t.amount_thb) <span class="c-kw">AS</span> total_volume_thb
-<span class="c-kw">FROM</span> silver_transactions t
-<span class="c-kw">INNER JOIN</span> dim_customer_tier_history h
+    h.tier <span class="c-kw">AS</span> historical_tier,
+    <span class="c-kw">COUNT</span>(t.txn_id) <span class="c-kw">AS</span> completed_txns,
+    <span class="c-kw">COUNT</span>(<span class="c-kw">DISTINCT</span> t.customer_id) <span class="c-kw">AS</span> unique_customers,
+    <span class="c-kw">SUM</span>(t.amount_thb) <span class="c-kw">AS</span> historical_volume_thb
+<span class="c-kw">FROM</span> silver_transactions <span class="c-kw">AS</span> t
+<span class="c-kw">INNER JOIN</span> silver_customer_tier_history <span class="c-kw">AS</span> h
     <span class="c-kw">ON</span> t.customer_id = h.customer_id
    <span class="c-kw">AND</span> t.txn_date &gt;= h.valid_from
-   <span class="c-kw">AND</span> (t.txn_date &lt;= h.valid_to <span class="c-kw">OR</span> h.valid_to <span class="c-kw">IS NULL</span>)
+   <span class="c-kw">AND</span> (t.txn_date &lt; h.valid_to <span class="c-kw">OR</span> h.valid_to <span class="c-kw">IS NULL</span>)
 <span class="c-kw">WHERE</span> t.status = <span class="c-ok">'COMPLETED'</span>
 <span class="c-kw">GROUP BY</span> h.tier;</pre>
             </div>
 
             <div class="tag-row">
-              <span class="tag">Python</span>
+              <span class="tag">Python 3</span>
               <span class="tag">DuckDB / SQL</span>
-              <span class="tag">Parquet</span>
+              <span class="tag">Apache Parquet</span>
               <span class="tag">SCD Type 2</span>
               <span class="tag">PySpark</span>
               <span class="tag">Apache Airflow</span>
@@ -1045,49 +1255,58 @@ data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
           </div>
         </article>
 
-        <!-- Project 2: Full-Stack AI Product Spec Extractor -->
-        <article class="repo-panel" data-cat="fullstack">
+        <!-- Project 2: AI Product Spec Extractor -->
+        <article class="repo-panel" data-cat="ai">
           <div class="repo-header">
             <div>
               <div class="repo-path">Ninnjoes / <span>ai-product-spec-extractor</span></div>
-              <h3 class="repo-title">Full-Stack AI Product Spec Extractor &amp; Interactive BI Dashboard</h3>
+              <h3 class="repo-title">AI Product Spec Extractor &amp; Interactive BI Dashboard</h3>
             </div>
             <div class="repo-meta-right">
-              <a class="ext-link live" href="https://ai-appuct-spec-extractor-vi6rt6iwmnjgmaqfv9bwtu.streamlit.app/" target="_blank" rel="noopener">live app ↗</a>
-              <a class="ext-link" href="https://github.com/Ninnjoes/ai-product-spec-extractor" target="_blank" rel="noopener">source ↗</a>
+              <span class="ci-status">&#9679; 100% schema valid (100 SKUs)</span>
+              <a class="ext-link live" href="https://ai-appuct-spec-extractor-vi6rt6iwmnjgmaqfv9bwtu.streamlit.app/" target="_blank" rel="noopener">live app &#8599;</a>
+              <a class="ext-link" href="https://github.com/Ninnjoes/ai-product-spec-extractor" target="_blank" rel="noopener">source &#8599;</a>
             </div>
           </div>
 
           <div class="tab-strip" role="tablist">
             <button class="tab-trigger active" data-target="p2-overview" type="button">overview.md</button>
             <button class="tab-trigger" data-target="p2-schema" type="button">schema.py</button>
+            <button class="tab-trigger" data-target="p2-preview" type="button">preview.png</button>
           </div>
 
           <div class="repo-body">
             <div class="tab-pane active" id="p2-overview">
               <p class="repo-summary">
-                End-to-end LLM extraction pipeline and deployed web application converting noisy e-commerce listings into typed hardware specifications and real-time pricing analytics.
+                Batched LLM extraction pipeline and deployed BI application converting noisy Thai e-commerce SKU listings into strictly validated hardware specifications and brand pricing analytics.
               </p>
               <ul class="spec-list">
-                <li><strong>Typed LLM Backend:</strong> Batches raw SKU titles (<code>batch_size=20</code>) through <strong>Google Gemini API</strong> with exponential-backoff retries and strict <strong>Pydantic</strong> schema validation to eliminate malformed JSON outputs.</li>
-                <li><strong>Interactive Frontend &amp; Export:</strong> Deployed live <strong>Streamlit + Plotly</strong> web interface supporting custom CSV/XLSX uploads, multi-brand price distribution charts, and formatted multi-sheet <code>OpenPyXL</code> workbook downloads.</li>
+                <li><strong>Typed LLM Guardrails &amp; 100-SKU Benchmark:</strong> Enforces <strong>Pydantic v2</strong> numeric bounds (<code>gt=0</code>), domain literals, and unit normalizers (<code>1TB &rarr; 1024 GB</code>), achieving <strong>100.0% schema validity</strong> and <strong>100.0% field accuracy</strong> across 100 audited SKUs (600 slots; <strong>+11.0%</strong> screen-size accuracy over a regex baseline on ambiguous chassis codes like <code>ROG STRIX G16 G614PM</code>).</li>
+                <li><strong>Throughput Economics &amp; BI Frontend:</strong> Batches <code>batch_size=20</code> SKUs with exponential-backoff retries—cutting HTTP round-trips by <strong>95%</strong> (<strong>50 calls / ~$0.028 per 1,000 SKUs</strong>)—paired with a live <strong>Streamlit + Plotly</strong> dashboard and multi-sheet <code>OpenPyXL</code> export.</li>
               </ul>
             </div>
 
             <div class="tab-pane" id="p2-schema">
 <pre class="code-block"><span class="c-kw">class</span> ProductSpec(BaseModel):
-    brand: str = Field(description=<span class="c-ok">"Normalized manufacturer name"</span>)
-    device_type: Literal[<span class="c-ok">"Smartphone"</span>, <span class="c-ok">"Laptop"</span>, <span class="c-ok">"Tablet"</span>, <span class="c-ok">"Accessory"</span>, <span class="c-ok">"Other"</span>]
-    ram_gb: Optional[int] = Field(default=<span class="c-kw">None</span>)
-    storage_gb: Optional[int] = Field(default=<span class="c-kw">None</span>)
-    screen_inches: Optional[float] = Field(default=<span class="c-kw">None</span>)
-    color: Optional[str] = Field(default=<span class="c-kw">None</span>)</pre>
+    row_id: int = Field(ge=0, description=<span class="c-ok">"Zero-based input row ID for join-back"</span>)
+    brand: str = Field(min_length=2, max_length=32, description=<span class="c-ok">"Uppercase manufacturer (APPLE, ASUS, DELL...)"</span>)
+    device_type: Literal[<span class="c-ok">"Notebook"</span>, <span class="c-ok">"MacBook"</span>, <span class="c-ok">"Mac mini"</span>, <span class="c-ok">"Desktop"</span>, <span class="c-ok">"Tablet"</span>, <span class="c-ok">"Accessory"</span>]
+    ram_gb: Optional[int] = Field(default=<span class="c-kw">None</span>, gt=0, le=512, description=<span class="c-ok">"System RAM in GB; null if absent"</span>)
+    storage_gb: Optional[int] = Field(default=<span class="c-kw">None</span>, gt=0, le=16384, description=<span class="c-ok">"SSD in GB (1TB -&gt; 1024); null if absent"</span>)
+    screen_inch: Optional[float] = Field(default=<span class="c-kw">None</span>, gt=7.0, le=38.0, description=<span class="c-ok">"Display diagonal; null for headless Mac mini"</span>)
+    color: Optional[str] = Field(default=<span class="c-kw">None</span>, max_length=40, description=<span class="c-ok">"Title-cased chassis colorway if stated"</span>)</pre>
+            </div>
+
+            <div class="tab-pane" id="p2-preview">
+              <div class="preview-frame">
+                <img src="assets/spec-extractor-preview.png" alt="AI Product Spec Extractor interactive Streamlit and Plotly dashboard showing 100 enriched Thai IT SKUs across 8 brands" loading="lazy" />
+              </div>
             </div>
 
             <div class="tag-row">
-              <span class="tag">Python</span>
+              <span class="tag">Python 3</span>
               <span class="tag">Google Gemini API</span>
-              <span class="tag">Pydantic</span>
+              <span class="tag">Pydantic v2</span>
               <span class="tag">Streamlit</span>
               <span class="tag">Plotly</span>
               <span class="tag">Pandas / OpenPyXL</span>
@@ -1095,58 +1314,55 @@ data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
           </div>
         </article>
 
-        <!-- Projects 3 & 4: Clean 2-Column Split -->
+        <!-- Projects 3 & 4: Top- & Bottom-Aligned 2-Column Split -->
         <div class="repo-split">
           <article class="repo-panel" data-cat="data ml">
-            <div>
-              <div class="repo-header">
-                <div>
-                  <div class="repo-path">Ninnjoes / <span>python-web-scraping-pipelines</span></div>
-                  <h3 class="repo-title">Automated Web Ingestion Pipelines</h3>
-                </div>
-                <a class="ext-link" href="https://github.com/Ninnjoes/python-web-scraping-pipelines" target="_blank" rel="noopener">source ↗</a>
+            <div class="repo-header">
+              <div>
+                <div class="repo-path">Ninnjoes / <span>python-web-scraping-pipelines</span></div>
+                <h3 class="repo-title">Automated Web Ingestion Pipelines</h3>
               </div>
-              <div class="repo-body">
-                <p class="repo-summary">
-                  Resilient static &amp; headless-browser extraction workflows converting multi-page web catalogs into clean analytical workbooks.
-                </p>
-                <ul class="spec-list">
-                  <li>Crawls static HTML via <code>BeautifulSoup4</code> and dynamic JS views via <strong>Playwright</strong> headless Chromium with event-driven selector waits.</li>
-                  <li>Sanitizes currency/stock strings via Regex and exports multi-sheet raw + summary Excel reports.</li>
-                </ul>
-                <div class="tag-row">
-                  <span class="tag">Playwright</span>
-                  <span class="tag">BeautifulSoup4</span>
-                  <span class="tag">Pandas</span>
-                  <span class="tag">Regex</span>
-                </div>
+              <a class="ext-link" href="https://github.com/Ninnjoes/python-web-scraping-pipelines" target="_blank" rel="noopener">source &#8599;</a>
+            </div>
+            <div class="repo-body">
+              <p class="repo-summary">
+                Resilient static HTML and headless-browser extraction workflows converting multi-page web catalogs into clean analytical Excel workbooks.
+              </p>
+              <ul class="spec-list">
+                <li>Crawls paginated e-commerce catalogs (<strong>up to 1,000 book SKUs across 50 pages</strong> + detail sub-pages via <code>BeautifulSoup4</code>) and JS-rendered feeds (<strong>100 records across 10 pages</strong> via headless <strong>Playwright</strong>).</li>
+                <li>Enforces <code>wait_for_selector</code>, 10s timeouts, 0.2s rate-limiting, and Regex currency/stock normalization into multi-sheet <code>OpenPyXL</code> reports.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Playwright</span>
+                <span class="tag">BeautifulSoup4</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">OpenPyXL</span>
+                <span class="tag">Regex</span>
               </div>
             </div>
           </article>
 
           <article class="repo-panel" data-cat="ml">
-            <div>
-              <div class="repo-header">
-                <div>
-                  <div class="repo-path">Ninnjoes / <span>data-science-portfolio</span></div>
-                  <h3 class="repo-title">ML Classification &amp; Feature Engineering</h3>
-                </div>
-                <a class="ext-link" href="https://github.com/Ninnjoes/data-science-portfolio" target="_blank" rel="noopener">source ↗</a>
+            <div class="repo-header">
+              <div>
+                <div class="repo-path">Ninnjoes / <span>data-science-portfolio</span></div>
+                <h3 class="repo-title">Provincial HFMD Outbreak Forecasting</h3>
               </div>
-              <div class="repo-body">
-                <p class="repo-summary">
-                  Supervised classification pipeline focused on leakage-free preprocessing, demographic imputation, and cross-validated benchmarking.
-                </p>
-                <ul class="spec-list">
-                  <li>Engineered title-based demographic features for accurate missing-age imputation and family-size grouping.</li>
-                  <li>Benchmarked Logistic Regression (82.94%) &amp; Random Forest via Stratified 5-Fold CV, reaching <strong>83.28% (&plusmn;0.74%)</strong> (+4.6% over baseline).</li>
-                </ul>
-                <div class="tag-row">
-                  <span class="tag">Scikit-Learn</span>
-                  <span class="tag">Stratified 5-Fold CV</span>
-                  <span class="tag">Pandas</span>
-                  <span class="tag">Seaborn</span>
-                </div>
+              <a class="ext-link" href="https://github.com/Ninnjoes/data-science-portfolio" target="_blank" rel="noopener">source &#8599;</a>
+            </div>
+            <div class="repo-body">
+              <p class="repo-summary">
+                Leakage-free spatiotemporal disease forecasting pipeline across <strong>77 Thailand provinces (5,544 province-month records, 2019&ndash;2024)</strong>.
+              </p>
+              <ul class="spec-list">
+                <li>Engineered past-only autoregressive lags, 3-month outbreak momentum, and <strong>Region &times; Monsoon phase interaction features</strong>.</li>
+                <li>Validated via expanding-window <code>TimeSeriesSplit</code> CV and a 2024 holdout (924 records): Random Forest achieved <strong>17.52 RMSE / 13.01% MAPE (R&sup2; = 0.9354)</strong>, cutting RMSE by <strong>12.62%</strong> vs. Seasonal Naive and <strong>14.62%</strong> vs. Ridge.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Scikit-Learn</span>
+                <span class="tag">TimeSeriesSplit CV</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">Matplotlib</span>
               </div>
             </div>
           </article>
@@ -1161,7 +1377,7 @@ data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
           <span class="sec-idx">02</span>
           <h2>Honors, Hackathons &amp; Certifications</h2>
         </div>
-        <span class="meta-inline">10 verified national &amp; regional recognitions (2024–2025)</span>
+        <span class="sec-note">10 verified national &amp; regional recognitions (2024&ndash;2025)</span>
       </div>
 
       <div class="ledger-wrap">
@@ -1178,44 +1394,44 @@ data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
             <tr>
               <td class="col-year">2025</td>
               <td class="col-award"><span class="award-tag top">National Award</span></td>
-              <td>
-                <div class="comp-title">27th National Software Contest (NSC 2025) — Honorable Mention</div>
-                <div class="comp-desc">Project Lead, UI &amp; Database Architect, and Final-Round Pitcher for <em>Crash Protect</em>, an interactive traffic-emergency &amp; legal survival simulation validated with driving schools.</div>
+              <td class="col-scope">
+                <div class="comp-title">27th National Software Contest (NSC 2025) &mdash; Honorable Mention</div>
+                <div class="comp-desc">Project Lead, UI/DB Designer, and Final-Round Pitcher for <em>Crash Protect</em>, a traffic-law survival simulator validated with driving schools.</div>
               </td>
               <td class="col-org">NSTDA &amp; NRCT</td>
             </tr>
             <tr>
               <td class="col-year">2025</td>
-              <td class="col-award"><span class="award-tag gold">3rd Place (2nd RU)</span></td>
-              <td>
-                <div class="comp-title">Thailand Metaverse Hackathon #1 — Top 7 National Finalist</div>
-                <div class="comp-desc">Designed and prototyped a VR road-hazard response simulation tackling fatal traffic accidents in Thailand.</div>
+              <td class="col-award"><span class="award-tag gold">3rd Place</span></td>
+              <td class="col-scope">
+                <div class="comp-title">Thailand Metaverse Hackathon #1 &mdash; Top 7 National Finalist</div>
+                <div class="comp-desc">Prototyped an interactive VR road-hazard decision simulator tackling fatal traffic accidents in Thailand.</div>
               </td>
-              <td class="col-org">Chula Engineering · NT</td>
+              <td class="col-org">Chula Engineering &middot; NT</td>
             </tr>
             <tr>
               <td class="col-year">2025</td>
               <td class="col-award"><span class="award-tag top">4th / 300+ Teams</span></td>
-              <td>
-                <div class="comp-title">MRTA Innovation Camp 2025 — Honorable Mention (Top 10 Finalist)</div>
-                <div class="comp-desc">Conducted commuter UX interviews and architected a smart MRT application integrating contactless payment APIs, station navigation, and <code>CSRNet</code> crowd-density computer vision.</div>
+              <td class="col-scope">
+                <div class="comp-title">MRTA Innovation Camp 2025 &mdash; Top 10 National Finalist</div>
+                <div class="comp-desc">Applied commuter UX interviews to architect a smart MRT transit app integrating contactless payment workflows and <code>CSRNet</code> crowd-density computer vision.</div>
               </td>
               <td class="col-org">MRTA Thailand</td>
             </tr>
             <tr>
               <td class="col-year">2025</td>
-              <td class="col-award"><span class="award-tag">Certified (77/100)</span></td>
-              <td>
-                <div class="comp-title">Super AI Engineer Season 5 — Foundation AI (Level 1 Theory)</div>
-                <div class="comp-desc">Passed national certification exam in machine learning foundations, model training workflows, and mathematical optimization (77/100; pass threshold 60/100).</div>
+              <td class="col-award"><span class="award-tag">Certified (Level 1)</span></td>
+              <td class="col-scope">
+                <div class="comp-title">Super AI Engineer Season 5 &mdash; Foundation AI Theory</div>
+                <div class="comp-desc">Certified by the Artificial Intelligence Association of Thailand in machine learning foundations, model training workflows, and mathematical optimization.</div>
               </td>
-              <td class="col-org">AIAT · NSTDA · NXPO</td>
+              <td class="col-org">AIAT &middot; NSTDA &middot; NXPO</td>
             </tr>
             <tr>
               <td class="col-year">2025</td>
               <td class="col-award"><span class="award-tag">National Finalist</span></td>
-              <td>
-                <div class="comp-title">25th TPA–OBEC Youth Robot Championship (Robo Rescue microROS)</div>
+              <td class="col-scope">
+                <div class="comp-title">25th TPA&ndash;OBEC Youth Robot Championship (Robo Rescue microROS)</div>
                 <div class="comp-desc">Programmed autonomous <code>microROS</code> + <code>LiDAR</code> waypoint localization and human-target payload delivery for national finals.</div>
               </td>
               <td class="col-org">TPA (Thailand-Japan)</td>
@@ -1223,34 +1439,34 @@ data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
             <tr>
               <td class="col-year">2024</td>
               <td class="col-award"><span class="award-tag gold">1st Place Winner</span></td>
-              <td>
+              <td class="col-scope">
                 <div class="comp-title">Study With New Zealand Web Design Competition</div>
-                <div class="comp-desc">Designed UX/UI and hand-coded a responsive HTML/CSS web portal guiding international students studying in Christchurch, New Zealand.</div>
+                <div class="comp-desc">Designed UX/UI and hand-coded a responsive HTML/CSS web portal guiding international students in Christchurch, New Zealand.</div>
               </td>
-              <td class="col-org">Education NZ · Code Avengers</td>
+              <td class="col-org">Education NZ &middot; Code Avengers</td>
             </tr>
             <tr>
               <td class="col-year">2024</td>
               <td class="col-award"><span class="award-tag gold">1st Place Winner</span></td>
-              <td>
+              <td class="col-scope">
                 <div class="comp-title">NECTEC Electric Kid Truck Competition</div>
-                <div class="comp-desc">Built a hydraulic waste-collection vehicle and programmed multi-gear speed curves plus load-adaptive servo torque control to prevent fuse overload across 3 final events.</div>
+                <div class="comp-desc">Built a hydraulic waste-collection vehicle and programmed multi-gear speed curves plus load-adaptive servo torque control across 3 final events.</div>
               </td>
-              <td class="col-org">NECTEC / NSTDA · EEC</td>
+              <td class="col-org">NECTEC / NSTDA &middot; EEC</td>
             </tr>
             <tr>
               <td class="col-year">2024</td>
               <td class="col-award"><span class="award-tag top">Rank 14 / 112</span></td>
-              <td>
-                <div class="comp-title">Super AI Engineer S4 — Data Science &amp; Big Data Hackathon</div>
+              <td class="col-scope">
+                <div class="comp-title">Super AI Engineer S4 &mdash; Data Science &amp; Big Data Hackathon</div>
                 <div class="comp-desc">Forecasted provincial Hand, Foot &amp; Mouth Disease outbreaks using Random Forest regression and province-by-month seasonal feature engineering.</div>
               </td>
-              <td class="col-org">AIAT · BUU · KISTI</td>
+              <td class="col-org">AIAT &middot; BUU &middot; KISTI</td>
             </tr>
             <tr>
               <td class="col-year">2024</td>
               <td class="col-award"><span class="award-tag">Honorable Mention</span></td>
-              <td>
+              <td class="col-scope">
                 <div class="comp-title">KMUTT SIT ICT Challenge 2024</div>
                 <div class="comp-desc">National high-school academic competition covering Artificial Intelligence, Computer Networks, Cloud &amp; Hardware Systems, and Data Structures.</div>
               </td>
@@ -1259,57 +1475,57 @@ data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
             <tr>
               <td class="col-year">2024</td>
               <td class="col-award"><span class="award-tag">Honorable Mention</span></td>
-              <td>
+              <td class="col-scope">
                 <div class="comp-title">PTT &times; KVIS &times; VISTEC AI Readiness Camp &amp; AI Innovator Award</div>
                 <div class="comp-desc">Prototyped a sensor-driven IoT rain-prediction smart window (VISTEC Camp) and built <em>Brilliant Note</em> chaining Google Cloud Vision OCR with an LLM study synthesizer.</div>
               </td>
-              <td class="col-org">PTT · KVIS · VISTEC</td>
+              <td class="col-org">PTT &middot; KVIS &middot; VISTEC</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 03 / Education & Teaching -->
+    <!-- 03 / Education & Leadership -->
     <section class="sec" id="education">
       <div class="sec-bar">
         <div class="sec-heading">
           <span class="sec-idx">03</span>
-          <h2>Education &amp; Leadership</h2>
+          <h2>Education &amp; Academic Leadership</h2>
         </div>
       </div>
 
       <div class="kv-block">
         <div class="kv-row">
-          <div class="kv-key">2025 – Present<br />Bangkok, TH</div>
+          <div class="kv-key">Aug 2025 &ndash; Present<br />Bangkok, TH</div>
           <div class="kv-val">
             <div class="edu-head">
               <strong>Chulalongkorn University</strong>
-              <span class="gpa-badge">Year 1 · Sem 1 GPA Pending</span>
+              <span class="gpa-badge">Year 1 &middot; B.Eng. CEDT</span>
             </div>
-            <div>B.Eng. in Computer Engineering and Digital Technology (CEDT — Industry Sandbox Program)</div>
-            <div style="font-size: 12.5px; margin-top: 4px; color: var(--fg-muted);">
-              Focus: Software Engineering, Data Structures, Relational Databases &amp; SQL, Medallion Data Pipelines, Applied AI.
+            <div>B.Eng. in Computer Engineering &amp; Digital Technology (CEDT &mdash; Industry Sandbox Program)</div>
+            <div class="edu-note">
+              Relevant Coursework: Computer Programming (Python/C++), Data Structures &amp; Algorithms, Relational Databases &amp; SQL, Applied AI.
             </div>
           </div>
         </div>
         <div class="kv-row">
-          <div class="kv-key">2022 – 2025<br />Rayong, TH</div>
+          <div class="kv-key">May 2022 &ndash; Mar 2025<br />Rayong, TH</div>
           <div class="kv-val">
             <div class="edu-head">
               <strong>Rayongwittayakom School</strong>
-              <span class="gpa-badge">High School GPAX: 3.44 / 4.00</span>
+              <span class="gpa-badge">WITCOM Gifted Program</span>
             </div>
             <div>Gifted Science, Mathematics &amp; Computer Program (WITCOM)</div>
-            <div style="font-size: 12.5px; margin-top: 4px; color: var(--fg-muted);">
-              <strong>ICT Workshop Teaching Assistant:</strong> Mentored students in Python, AI, Arduino, Micro:bit, Unity &amp; Blender workshops. <strong>Head of Camp Operations &amp; Lead MC</strong> for annual WITCOM student camps.
+            <div class="edu-note">
+              <strong>ICT Workshop Teaching Assistant:</strong> Mentored junior students in Python, AI, Arduino, and Unity workshops.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 / Technical Stack -->
+    <!-- 04 / Technical Stack (1-to-1 aligned with Resume, scannable pills) -->
     <section class="sec" id="stack">
       <div class="sec-bar">
         <div class="sec-heading">
@@ -1320,48 +1536,109 @@ data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
 
       <div class="kv-block">
         <div class="kv-row">
-          <div class="kv-key">Full-Stack &amp; Web UI</div>
-          <div class="kv-val">HTML5, CSS3, Modern JavaScript (ES6+), Streamlit, Plotly Interactive Dashboards, Figma (UX/UI), REST API Integration</div>
+          <div class="kv-key">Core Data &amp; Lakehouse</div>
+          <div class="kv-val">
+            <div class="stack-pills">
+              <span class="tag">Python 3</span>
+              <span class="tag">ANSI SQL (Window Functions, CTEs)</span>
+              <span class="tag">DuckDB</span>
+              <span class="tag">Apache Parquet</span>
+              <span class="tag">Medallion ETL/ELT</span>
+              <span class="tag">Star Schema</span>
+              <span class="tag">SCD Type 2</span>
+              <span class="tag">PySpark</span>
+              <span class="tag">Apache Airflow</span>
+            </div>
+          </div>
         </div>
         <div class="kv-row">
-          <div class="kv-key">Data &amp; Lakehouse</div>
-          <div class="kv-val">Python 3, ANSI SQL (Window Functions, CTEs, Query Tuning), DuckDB, Apache Parquet, Medallion ETL/ELT, Star Schema, SCD Type 2, PySpark, Apache Airflow</div>
+          <div class="kv-key">Applied AI, BI &amp; Ingestion</div>
+          <div class="kv-val">
+            <div class="stack-pills">
+              <span class="tag">Google Gemini API</span>
+              <span class="tag">Pydantic (Structured Outputs)</span>
+              <span class="tag">Scikit-Learn</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Plotly</span>
+              <span class="tag">OpenPyXL</span>
+              <span class="tag">Playwright</span>
+              <span class="tag">BeautifulSoup4</span>
+            </div>
+          </div>
         </div>
         <div class="kv-row">
-          <div class="kv-key">Applied AI &amp; Scraping</div>
-          <div class="kv-val">Google Gemini API, Cloud Vision API (OCR), Pydantic Structured Outputs, Scikit-Learn, CSRNet, Pandas, OpenPyXL, Playwright, BeautifulSoup4</div>
+          <div class="kv-key">Engineering Tooling &amp; Web</div>
+          <div class="kv-val">
+            <div class="stack-pills">
+              <span class="tag">Git / GitHub</span>
+              <span class="tag">Unit &amp; Idempotency Testing</span>
+              <span class="tag">Linux CLI</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript (ES6+)</span>
+              <span class="tag">Figma (UX/UI)</span>
+            </div>
+          </div>
         </div>
         <div class="kv-row">
-          <div class="kv-key">Tooling, Cloud &amp; IoT</div>
-          <div class="kv-val">Git / GitHub, Automated Unit &amp; Idempotency Testing, AWS (S3, Redshift) &amp; GCP (GCS, BigQuery) Architecture, Linux CLI, microROS, LiDAR, Arduino</div>
+          <div class="kv-key">Cloud &amp; Embedded (Familiar)</div>
+          <div class="kv-val">
+            <div class="stack-pills familiar">
+              <span class="tag">AWS (S3, Redshift)</span>
+              <span class="tag">GCP (GCS, BigQuery)</span>
+              <span class="tag">Cloud Vision OCR</span>
+              <span class="tag">CSRNet</span>
+              <span class="tag">microROS</span>
+              <span class="tag">LiDAR</span>
+              <span class="tag">Arduino</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <footer>
-      <div>Thanakrit Nuansuwan · Handcrafted with semantic HTML, CSS &amp; vanilla JS</div>
+      <div>Thanakrit Nuansuwan &middot; Semantic HTML, CSS &amp; vanilla JS</div>
       <div>
-        <a href="https://github.com/Ninnjoes" target="_blank" rel="noopener">GitHub ↗</a>
-        &nbsp;·&nbsp;
-        <a href="mailto:Ninnjoesss@gmail.com">Ninnjoesss@gmail.com</a>
+        <a href="Thanakrit_Nuansuwan_Resume.pdf" download="Thanakrit_Nuansuwan_Resume.pdf">Resume (PDF) &darr;</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/Ninnjoes" target="_blank" rel="noopener">GitHub &#8599;</a>
+        &nbsp;&middot;&nbsp;
+        <a href="mailto:ninnjoesss@gmail.com">ninnjoesss@gmail.com</a>
       </div>
     </footer>
   </main>
 
   <script>
-    // Theme Switcher (Dark default, crisp Light mode option)
     (function () {
       const root = document.documentElement;
-      const saved = localStorage.getItem('tn_theme');
-      if (saved === 'light' || saved === 'dark') {
-        root.setAttribute('data-theme', saved);
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+
+      function syncThemeIcons(theme) {
+        if (!sunIcon || !moonIcon) return;
+        if (theme === 'light') {
+          sunIcon.setAttribute('hidden', '');
+          moonIcon.removeAttribute('hidden');
+        } else {
+          moonIcon.setAttribute('hidden', '');
+          sunIcon.removeAttribute('hidden');
+        }
       }
+
+      const saved = localStorage.getItem('tn_theme');
+      const initialTheme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+      root.setAttribute('data-theme', initialTheme);
+      syncThemeIcons(initialTheme);
+
       const btn = document.getElementById('theme-toggle');
       if (btn) {
         btn.addEventListener('click', function () {
           const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
           localStorage.setItem('tn_theme', next);
+          syncThemeIcons(next);
         });
       }
 
@@ -1372,9 +1649,9 @@ data/bronze/*.csv (18 raw drops + dim_branches + customer_tier_history SCD2)
         copyBtn.addEventListener('click', function () {
           const email = copyBtn.getAttribute('data-email');
           navigator.clipboard.writeText(email).then(function () {
-            copyLabel.textContent = 'Copied Ninnjoesss@gmail.com ✓';
+            copyLabel.textContent = 'Copied ninnjoesss@gmail.com \u2713';
             setTimeout(function () {
-              copyLabel.textContent = 'Copy Ninnjoesss@gmail.com';
+              copyLabel.textContent = 'Copy ninnjoesss@gmail.com';
             }, 2000);
           });
         });
