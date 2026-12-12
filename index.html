@@ -502,30 +502,45 @@
       h1 { font-size: 30px; }
     }
 
-    /* Clean Print / PDF Mode */
+    /* Clean Print / PDF Mode — Crisp 2-Page A4 Layout */
     @media print {
-      @page { size: A4; margin: 10mm; }
-      body {
+      @page { size: A4; margin: 9mm; }
+      html, body {
         background: #09090B !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-        font-size: 12px;
+        font-size: 11px;
+        line-height: 1.45;
       }
       .topbar { position: static; }
+      .topbar-inner { height: 42px; padding: 0 8px; }
       .nav-links { display: none; }
-      .container { padding: 18px 8px 10px; }
-      .hero { grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 20px; }
-      h1 { font-size: 26px; }
-      .hero-bio { font-size: 12.5px; margin-bottom: 14px; }
-      .section-head { margin-top: 20px; margin-bottom: 12px; }
-      .featured-card { padding: 18px 20px; page-break-inside: avoid; }
-      .arch-flow { grid-template-columns: repeat(4, 1fr); }
-      .highlights-grid { grid-template-columns: repeat(3, 1fr); }
+      .container { padding: 12px 8px 8px; }
+      .hero { grid-template-columns: 1.4fr 1fr; gap: 14px; margin-bottom: 14px; }
+      .eyebrow { margin-bottom: 8px; font-size: 10.5px; }
+      h1 { font-size: 22px; margin-bottom: 8px; }
+      .hero-bio { font-size: 11.5px; margin-bottom: 12px; }
+      .profile-card { padding: 14px 16px; gap: 10px; }
+      .p-stat { padding: 8px 10px; }
+      .p-stat-val { font-size: 15px; }
+      .section-head { margin-top: 14px; margin-bottom: 8px; }
+      .section-title { font-size: 16px; }
+      .featured-card { padding: 16px 18px; margin-bottom: 0; page-break-inside: avoid; }
+      .featured-title { font-size: 17.5px; }
+      .featured-desc { font-size: 11.5px; margin-bottom: 12px; }
+      .arch-flow { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+      .arch-node { padding: 9px 10px; }
+      .highlights-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+      .metric-pill { padding: 8px 10px; }
+      #projects { page-break-before: always; margin-top: 4px; }
       .projects-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; page-break-inside: avoid; }
-      .proj-card { padding: 14px; }
+      .proj-card { padding: 15px; gap: 10px; }
+      .proj-title { font-size: 13.5px; }
+      .proj-desc, .proj-bullets { font-size: 11px; }
       .skills-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; page-break-inside: avoid; }
       .skill-box { padding: 12px; }
-      footer { margin-top: 20px; padding-top: 12px; }
+      .skill-list { font-size: 11px; line-height: 1.6; }
+      footer { margin-top: 18px; padding-top: 10px; font-size: 11px; }
     }
   </style>
 </head>
