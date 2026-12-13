@@ -576,6 +576,7 @@
     .preview-figure img {
       display: block;
       width: 100%;
+      aspect-ratio: 1200 / 680;
       height: auto;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -1136,7 +1137,7 @@
         </div>
         <div class="status-indicator">
           <span class="status-dot"></span>
-          <span>Available for Summer 2026 Internships &middot; BKK</span>
+          <span>Available for Summer 2027 Internships &middot; BKK</span>
         </div>
       </div>
 
@@ -1198,23 +1199,23 @@
                 Idempotent <strong>Medallion Lakehouse (Bronze &rarr; Silver + Quarantine &rarr; Gold)</strong> benchmarked at <strong>500,000 synthetic banking transactions in 0.41s (1.21M rows/sec)</strong> on DuckDB Parquet, supporting historical wealth-tier attribution, AML velocity alerts, and Relationship Manager (RM) action queues.
               </p>
               <ul class="spec-list">
-                <li><strong>Governance &amp; Quarantine:</strong> Deduplicates late-arriving updates via <code>ROW_NUMBER()</code> and routes corrupt or orphan-FK rows into <code>data/quarantine/quarantine_transactions.parquet</code> with an automated <code>dq_audit_report.json</code> (<strong>98.02%</strong> post-dedup DQ pass rate at 500K scale).</li>
+                <li><strong>Governance &amp; Quarantine:</strong> Deduplicates late-arriving updates via <code>ROW_NUMBER()</code> and routes corrupt or orphan-FK rows into <code>data/quarantine/quarantine_transactions.parquet</code> with an automated <code>dq_audit_report.json</code> (<strong>98.02%</strong> post-dedup DQ pass rate at 500K scale; <strong>81.25%</strong> on the 18-row edge-case unit fixture: 16 unique &rarr; 13 valid + 3 quarantined).</li>
                 <li><strong>Half-Open SCD Type 2 &amp; AML Compliance:</strong> Implements strict <code>[valid_from, valid_to)</code> Point-in-Time joins preventing upgrade-day double-counting across 12,500 tier intervals, alongside same-day AML structuring triggers (&ge;2 txns &amp; &ge;250,000 THB/day).</li>
-                <li><strong>Smart RM Queue &amp; Orchestration:</strong> Emits <code>rm_ai_briefing.json</code> prioritizing P1 compliance holds and P2 dormant VIP outreach; ships with a distributed <strong>PySpark Broadcast Join</strong> job, an <strong>Apache Airflow DAG</strong> (75% DQ SLA gate), and 8/8 unit, boundary &amp; double-run idempotency tests.</li>
+                <li><strong>Smart RM Queue &amp; Orchestration:</strong> Emits <code>rm_ai_briefing.json</code> prioritizing P1 compliance holds and P2 dormant VIP outreach; ships with a distributed <strong>PySpark Broadcast Join</strong> job, an <strong>Apache Airflow DAG</strong> (75% DQ SLA gate), and 8/8 unit &amp; double-run idempotency tests.</li>
               </ul>
             </div>
 
             <div class="tab-pane" id="p1-arch">
-<pre class="code-block"><span class="c-muted"># Medallion Dataflow (500K Scale Benchmark &middot; 8/8 Unit, Boundary &amp; Idempotency Tests)</span>
-data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
+<pre class="code-block"><span class="c-muted"># Medallion Dataflow (500K Scale Benchmark &amp; 18-Row Unit Fixture)</span>
+data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
   │
   ├─► [Dedup: ROW_NUMBER() OVER (PARTITION BY txn_id ORDER BY ingested_at DESC)]
-  │     └── 485,000 unique events (15,000 late duplicates removed)
+  │     └── 485,000 unique events (15,000 late duplicates removed) | fixture: 16 unique
   │
   ├─► <span class="c-ok">data/silver/silver_transactions.parquet</span>
-  │     └── 475,414 valid rows (98.02% post-dedup DQ pass rate)
+  │     └── 475,414 valid rows (98.02% post-dedup DQ pass) | fixture: 13 valid (81.25%)
   ├─► data/quarantine/quarantine_transactions.parquet
-  │     └──   9,586 isolated (NULL customer_id, &lt;=0 THB, Orphan branch_id FK)
+  │     └──   9,586 isolated (NULL ID, &lt;=0 THB, Orphan FK) | fixture: 3 quarantined
   │
   └─► <span class="c-kw">data/gold/</span>
         ├── gold_daily_kpi.parquet              ──► Star Schema executive KPI mart
@@ -1261,6 +1262,7 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
             </div>
             <div class="repo-meta-right">
               <span class="ci-status">&#9679; 100% schema valid (100-SKU eval)</span>
+              <a class="ext-link" href="https://ai-appuct-spec-extractor-vi6rt6iwmnjgmaqfv9bwtu.streamlit.app/" target="_blank" rel="noopener">live demo &#8599;</a>
               <a class="ext-link" href="https://github.com/Ninnjoes/ai-product-spec-extractor" target="_blank" rel="noopener">source &#8599;</a>
             </div>
           </div>
@@ -1278,7 +1280,7 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
               </p>
               <ul class="spec-list">
                 <li><strong>Typed LLM Guardrails &amp; 100-SKU Benchmark:</strong> Enforces <strong>Pydantic v2</strong> numeric bounds (<code>gt=0</code>), domain literals, and unit normalizers (<code>1TB &rarr; 1024 GB</code>), achieving <strong>100% schema validity and 100% exact-match accuracy</strong> on a 100-SKU Thai IT benchmark (600 slots; <strong>+11.0%</strong> screen-size gain over regex on ambiguous chassis codes like <code>ROG STRIX G16 G614PM</code>).</li>
-                <li><strong>Throughput Economics &amp; BI Frontend:</strong> Batches <code>batch_size=20</code> SKUs with exponential-backoff retries—cutting HTTP round-trips by <strong>95%</strong> (<strong>50 API calls / ~$0.028 per 1,000 SKUs</strong>)—paired with a public BYOK <strong>Streamlit + Plotly</strong> dashboard supporting interactive brand/price filtering and multi-sheet <code>OpenPyXL</code> export.</li>
+                <li><strong>Throughput Economics &amp; BI Frontend:</strong> Batches <code>batch_size=20</code> SKUs with exponential-backoff retries—cutting HTTP round-trips by <strong>95%</strong> (<strong>50 API calls / ~$0.028 per 1,000 SKUs</strong>)—paired with a public BYOK <strong>Streamlit + Plotly</strong> dashboard and multi-sheet <code>OpenPyXL</code> export.</li>
               </ul>
             </div>
 
@@ -1295,7 +1297,7 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
 
             <div class="tab-pane" id="p2-preview">
               <figure class="preview-figure">
-                <img src="assets/spec-extractor-preview.png" alt="Interactive Streamlit + Plotly BI dashboard — 100 enriched Thai IT SKUs across 8 brands" loading="lazy" />
+                <img src="assets/spec-extractor-preview.png" width="1200" height="680" alt="Interactive Streamlit + Plotly BI dashboard — 100 enriched Thai IT SKUs across 8 brands" loading="lazy" />
                 <figcaption class="preview-caption">Interactive Streamlit + Plotly BI dashboard &mdash; 100 enriched Thai IT SKUs across 8 brands</figcaption>
               </figure>
             </div>
@@ -1317,17 +1319,17 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
             <div class="repo-header">
               <div>
                 <div class="repo-path">Ninnjoes / <span>python-web-scraping-pipelines</span></div>
-                <h3 class="repo-title">Automated Web Ingestion Pipelines</h3>
+                <h3 class="repo-title">Automated Web Ingestion &amp; Multi-Page Scraping</h3>
               </div>
               <a class="ext-link" href="https://github.com/Ninnjoes/python-web-scraping-pipelines" target="_blank" rel="noopener">source &#8599;</a>
             </div>
             <div class="repo-body">
               <p class="repo-summary">
-                Resilient static HTML and headless-browser extraction workflows converting multi-page web catalogs into clean analytical Excel workbooks.
+                Reproducible static HTML and headless-browser ingestion pipelines across 1,000+ paginated catalog items and dynamic JS feeds.
               </p>
               <ul class="spec-list">
-                <li>Crawls multi-page static catalogs (<strong>1,000+ SKUs across 50 paginated listings</strong> and product detail sub-pages via <code>BeautifulSoup4</code>) and dynamic JS feeds via headless <strong>Playwright</strong>.</li>
-                <li>Enforces <code>wait_for_selector</code>, configurable timeouts, polite rate-limiting, and Regex currency/stock normalization into multi-sheet <code>OpenPyXL</code> reports.</li>
+                <li>Crawls multi-page static catalogs (<strong>1,000+ catalog items across 50 paginated listings</strong> and product detail sub-pages via <code>BeautifulSoup4</code>) and dynamic JS feeds (<strong>100 records across 10 pages</strong> via headless <strong>Playwright</strong>).</li>
+                <li>Enforces event-driven selector waits, configurable HTTP timeouts, polite rate-limiting, and Regex currency/stock normalization into multi-sheet <code>OpenPyXL</code> reports.</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Playwright</span>
@@ -1345,11 +1347,11 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
                 <div class="repo-path">Ninnjoes / <span>data-science-portfolio</span></div>
                 <h3 class="repo-title">Provincial HFMD Outbreak Forecasting</h3>
               </div>
-              <a class="ext-link" href="https://github.com/Ninnjoes/data-science-portfolio" target="_blank" rel="noopener">source &#8599;</a>
+              <a class="ext-link" href="https://github.com/Ninnjoes/data-science-portfolio/tree/main/hfmd-outbreak-forecasting" target="_blank" rel="noopener">source &#8599;</a>
             </div>
             <div class="repo-body">
               <p class="repo-summary">
-                Leakage-free spatiotemporal disease forecasting pipeline across <strong>77 Thailand provinces (5,544 province-month records, 2019&ndash;2024)</strong>.
+                Leakage-free spatiotemporal disease forecasting pipeline on a <strong>simulated 77-province epidemiological panel (5,544 province-month records, 2019&ndash;2024)</strong> modeled on the Super AI Engineer S4 Hackathon task.
               </p>
               <ul class="spec-list">
                 <li>Engineered past-only autoregressive lags, 3-month outbreak momentum, and <strong>Region &times; Monsoon phase interaction features</strong>.</li>
@@ -1374,7 +1376,7 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
           <span class="sec-idx">02</span>
           <h2>Honors, Hackathons &amp; Certifications</h2>
         </div>
-        <span class="sec-note">8 verified national &amp; regional recognitions (2024&ndash;2025)</span>
+        <span class="sec-note">10 verified national &amp; regional recognitions (2024&ndash;2025)</span>
       </div>
 
       <div class="ledger-wrap">
@@ -1460,6 +1462,24 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
               </td>
               <td class="col-org">AIAT &middot; BUU &middot; KISTI</td>
             </tr>
+            <tr>
+              <td class="col-year">2024</td>
+              <td class="col-award"><span class="award-tag">Honorable Mention</span></td>
+              <td class="col-scope">
+                <div class="comp-title">KMUTT SIT ICT Challenge 2024</div>
+                <div class="comp-desc">National high-school academic competition covering Artificial Intelligence, Computer Networks, Cloud &amp; Hardware Systems, and Data Structures.</div>
+              </td>
+              <td class="col-org">SIT KMUTT</td>
+            </tr>
+            <tr>
+              <td class="col-year">2024</td>
+              <td class="col-award"><span class="award-tag">Honorable Mention</span></td>
+              <td class="col-scope">
+                <div class="comp-title">PTT &times; KVIS &times; VISTEC AI Readiness Camp &amp; AI Innovator Award</div>
+                <div class="comp-desc">Prototyped a sensor-driven IoT rain-prediction smart window (VISTEC Camp) and built <em>Brilliant Note</em> chaining Google Cloud Vision OCR with an LLM study synthesizer.</div>
+              </td>
+              <td class="col-org">PTT &middot; KVIS &middot; VISTEC</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -1480,11 +1500,11 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
           <div class="kv-val">
             <div class="edu-head">
               <strong>Chulalongkorn University</strong>
-              <span class="gpa-badge">B.Eng. CEDT</span>
+              <span class="gpa-badge">Aug 2025 &ndash; Present (Expected 2029)</span>
             </div>
             <div>B.Eng. in Computer Engineering &amp; Digital Technology (CEDT &mdash; Industry Sandbox Program)</div>
             <div style="font-size: 12.5px; margin-top: 4px; color: var(--fg-muted);">
-              Coursework: Data Structures &amp; Algorithms, Relational Databases &amp; SQL, Applied AI.
+              Coursework: Computer Programming (Python/C++), Data Structures &amp; Algorithms, Relational Databases &amp; SQL, Applied AI.
             </div>
           </div>
         </div>
@@ -1493,9 +1513,9 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
           <div class="kv-val">
             <div class="edu-head">
               <strong>Rayongwittayakom School</strong>
-              <span class="gpa-badge">WITCOM Gifted Program</span>
+              <span class="gpa-badge">GPAX: 3.44 / 4.00</span>
             </div>
-            <div>Gifted Science, Mathematics &amp; Computer Program (WITCOM)</div>
+            <div>Gifted Science, Mathematics &amp; Computer Program (WITCOM) &middot; GPAX: 3.44 / 4.00</div>
             <div style="font-size: 12.5px; margin-top: 4px; color: var(--fg-muted);">
               <strong>ICT Workshop Teaching Assistant:</strong> Mentored junior students in Python, AI, Arduino, and Unity workshops.
             </div>
@@ -1561,12 +1581,16 @@ data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
           </div>
         </div>
         <div class="kv-row">
-          <div class="kv-key">Familiar (Cloud &amp; CV)</div>
+          <div class="kv-key">Familiar (Cloud / CV / IoT)</div>
           <div class="kv-val">
             <div class="stack-pills familiar">
               <span class="tag">AWS (S3, Redshift)</span>
               <span class="tag">GCP (GCS, BigQuery)</span>
+              <span class="tag">Cloud Vision OCR</span>
               <span class="tag">CSRNet</span>
+              <span class="tag">microROS</span>
+              <span class="tag">LiDAR</span>
+              <span class="tag">Arduino</span>
             </div>
           </div>
         </div>
