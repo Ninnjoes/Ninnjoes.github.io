@@ -417,12 +417,18 @@
       letter-spacing: -0.015em;
     }
 
+    .repo-header > div:first-child {
+      min-width: 0;
+      max-width: 100%;
+    }
+
     .repo-meta-right {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      flex-shrink: 0;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .ci-status {
@@ -457,6 +463,9 @@
       display: flex;
       gap: 0;
       overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
       border-bottom: 1px solid var(--border);
       background: var(--bg);
       padding: 0 20px;
@@ -926,6 +935,16 @@
     }
 
     @media screen and (max-width: 480px) {
+      .tab-strip {
+        padding: 0 10px;
+      }
+      .tab-trigger {
+        padding: 8px 9px 7px;
+        font-size: 11px;
+      }
+      .ci-status {
+        white-space: normal;
+      }
       .filter-group {
         width: 100%;
         display: grid;
@@ -1199,23 +1218,23 @@
                 Idempotent <strong>Medallion Lakehouse (Bronze &rarr; Silver + Quarantine &rarr; Gold)</strong> benchmarked at <strong>500,000 synthetic banking transactions in 0.41s (1.21M rows/sec)</strong> on DuckDB Parquet, supporting historical wealth-tier attribution, AML velocity alerts, and Relationship Manager (RM) action queues.
               </p>
               <ul class="spec-list">
-                <li><strong>Governance &amp; Quarantine:</strong> Deduplicates late-arriving updates via <code>ROW_NUMBER()</code> and routes corrupt or orphan-FK rows into <code>data/quarantine/quarantine_transactions.parquet</code> with an automated <code>dq_audit_report.json</code> (<strong>98.02%</strong> post-dedup DQ pass rate at 500K scale; <strong>81.25%</strong> on the 18-row edge-case unit fixture: 16 unique &rarr; 13 valid + 3 quarantined).</li>
+                <li><strong>Governance &amp; Quarantine:</strong> Deduplicates late-arriving updates via <code>ROW_NUMBER()</code> and routes corrupt or orphan-FK rows into <code>data/quarantine/quarantine_transactions.parquet</code> with an automated <code>dq_audit_report.json</code> (<strong>98.02%</strong> post-dedup DQ pass rate at 500K scale).</li>
                 <li><strong>Half-Open SCD Type 2 &amp; AML Compliance:</strong> Implements strict <code>[valid_from, valid_to)</code> Point-in-Time joins preventing upgrade-day double-counting across 12,500 tier intervals, alongside same-day AML structuring triggers (&ge;2 txns &amp; &ge;250,000 THB/day).</li>
-                <li><strong>Smart RM Queue &amp; Orchestration:</strong> Emits <code>rm_ai_briefing.json</code> prioritizing P1 compliance holds and P2 dormant VIP outreach; ships with a distributed <strong>PySpark Broadcast Join</strong> job, an <strong>Apache Airflow DAG</strong> (75% DQ SLA gate), and 8/8 unit &amp; double-run idempotency tests.</li>
+                <li><strong>Smart RM Queue &amp; Orchestration:</strong> Emits <code>rm_ai_briefing.json</code> prioritizing P1 compliance holds and P2 dormant VIP outreach; ships with a distributed <strong>PySpark Broadcast Join</strong> job, an <strong>Apache Airflow DAG</strong> (75% DQ SLA gate), and 8/8 unit, boundary &amp; double-run idempotency tests.</li>
               </ul>
             </div>
 
             <div class="tab-pane" id="p1-arch">
-<pre class="code-block"><span class="c-muted"># Medallion Dataflow (500K Scale Benchmark &amp; 18-Row Unit Fixture)</span>
-data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
+<pre class="code-block"><span class="c-muted"># Medallion Dataflow (500K Scale Benchmark &middot; 8/8 Unit, Boundary &amp; Idempotency Tests)</span>
+data/bronze/*.csv (500,000 raw drops + branches + customer_tier_history SCD2)
   │
   ├─► [Dedup: ROW_NUMBER() OVER (PARTITION BY txn_id ORDER BY ingested_at DESC)]
-  │     └── 485,000 unique events (15,000 late duplicates removed) | fixture: 16 unique
+  │     └── 485,000 unique events (15,000 late duplicates removed)
   │
   ├─► <span class="c-ok">data/silver/silver_transactions.parquet</span>
-  │     └── 475,414 valid rows (98.02% post-dedup DQ pass) | fixture: 13 valid (81.25%)
+  │     └── 475,414 valid rows (98.02% post-dedup DQ pass rate)
   ├─► data/quarantine/quarantine_transactions.parquet
-  │     └──   9,586 isolated (NULL ID, &lt;=0 THB, Orphan FK) | fixture: 3 quarantined
+  │     └──   9,586 isolated (NULL customer_id, &lt;=0 THB, Orphan branch_id FK)
   │
   └─► <span class="c-kw">data/gold/</span>
         ├── gold_daily_kpi.parquet              ──► Star Schema executive KPI mart
@@ -1262,7 +1281,6 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
             </div>
             <div class="repo-meta-right">
               <span class="ci-status">&#9679; 100% schema valid (100-SKU eval)</span>
-              <a class="ext-link" href="https://ai-appuct-spec-extractor-vi6rt6iwmnjgmaqfv9bwtu.streamlit.app/" target="_blank" rel="noopener">live demo &#8599;</a>
               <a class="ext-link" href="https://github.com/Ninnjoes/ai-product-spec-extractor" target="_blank" rel="noopener">source &#8599;</a>
             </div>
           </div>
@@ -1328,7 +1346,7 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
                 Reproducible static HTML and headless-browser ingestion pipelines across 1,000+ paginated catalog items and dynamic JS feeds.
               </p>
               <ul class="spec-list">
-                <li>Crawls multi-page static catalogs (<strong>1,000+ catalog items across 50 paginated listings</strong> and product detail sub-pages via <code>BeautifulSoup4</code>) and dynamic JS feeds (<strong>100 records across 10 pages</strong> via headless <strong>Playwright</strong>).</li>
+                <li>Crawls multi-page static catalogs (<strong>1,000+ catalog items across 50 paginated listings</strong> and product detail sub-pages via <code>BeautifulSoup4</code>) and dynamic JS feeds via headless <strong>Playwright</strong>.</li>
                 <li>Enforces event-driven selector waits, configurable HTTP timeouts, polite rate-limiting, and Regex currency/stock normalization into multi-sheet <code>OpenPyXL</code> reports.</li>
               </ul>
               <div class="tag-row">
@@ -1376,7 +1394,7 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           <span class="sec-idx">02</span>
           <h2>Honors, Hackathons &amp; Certifications</h2>
         </div>
-        <span class="sec-note">10 verified national &amp; regional recognitions (2024&ndash;2025)</span>
+        <span class="sec-note">8 verified national &amp; regional recognitions (2024&ndash;2025)</span>
       </div>
 
       <div class="ledger-wrap">
@@ -1462,24 +1480,6 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
               </td>
               <td class="col-org">AIAT &middot; BUU &middot; KISTI</td>
             </tr>
-            <tr>
-              <td class="col-year">2024</td>
-              <td class="col-award"><span class="award-tag">Honorable Mention</span></td>
-              <td class="col-scope">
-                <div class="comp-title">KMUTT SIT ICT Challenge 2024</div>
-                <div class="comp-desc">National high-school academic competition covering Artificial Intelligence, Computer Networks, Cloud &amp; Hardware Systems, and Data Structures.</div>
-              </td>
-              <td class="col-org">SIT KMUTT</td>
-            </tr>
-            <tr>
-              <td class="col-year">2024</td>
-              <td class="col-award"><span class="award-tag">Honorable Mention</span></td>
-              <td class="col-scope">
-                <div class="comp-title">PTT &times; KVIS &times; VISTEC AI Readiness Camp &amp; AI Innovator Award</div>
-                <div class="comp-desc">Prototyped a sensor-driven IoT rain-prediction smart window (VISTEC Camp) and built <em>Brilliant Note</em> chaining Google Cloud Vision OCR with an LLM study synthesizer.</div>
-              </td>
-              <td class="col-org">PTT &middot; KVIS &middot; VISTEC</td>
-            </tr>
           </tbody>
         </table>
       </div>
@@ -1500,11 +1500,11 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           <div class="kv-val">
             <div class="edu-head">
               <strong>Chulalongkorn University</strong>
-              <span class="gpa-badge">Aug 2025 &ndash; Present (Expected 2029)</span>
+              <span class="gpa-badge">B.Eng. CEDT</span>
             </div>
             <div>B.Eng. in Computer Engineering &amp; Digital Technology (CEDT &mdash; Industry Sandbox Program)</div>
             <div style="font-size: 12.5px; margin-top: 4px; color: var(--fg-muted);">
-              Coursework: Computer Programming (Python/C++), Data Structures &amp; Algorithms, Relational Databases &amp; SQL, Applied AI.
+              Coursework: Data Structures &amp; Algorithms, Relational Databases &amp; SQL, Applied AI.
             </div>
           </div>
         </div>
@@ -1513,9 +1513,9 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           <div class="kv-val">
             <div class="edu-head">
               <strong>Rayongwittayakom School</strong>
-              <span class="gpa-badge">GPAX: 3.44 / 4.00</span>
+              <span class="gpa-badge">WITCOM Gifted Program</span>
             </div>
-            <div>Gifted Science, Mathematics &amp; Computer Program (WITCOM) &middot; GPAX: 3.44 / 4.00</div>
+            <div>Gifted Science, Mathematics &amp; Computer Program (WITCOM)</div>
             <div style="font-size: 12.5px; margin-top: 4px; color: var(--fg-muted);">
               <strong>ICT Workshop Teaching Assistant:</strong> Mentored junior students in Python, AI, Arduino, and Unity workshops.
             </div>
@@ -1581,16 +1581,12 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           </div>
         </div>
         <div class="kv-row">
-          <div class="kv-key">Familiar (Cloud / CV / IoT)</div>
+          <div class="kv-key">Familiar (Cloud &amp; CV)</div>
           <div class="kv-val">
             <div class="stack-pills familiar">
               <span class="tag">AWS (S3, Redshift)</span>
               <span class="tag">GCP (GCS, BigQuery)</span>
-              <span class="tag">Cloud Vision OCR</span>
               <span class="tag">CSRNet</span>
-              <span class="tag">microROS</span>
-              <span class="tag">LiDAR</span>
-              <span class="tag">Arduino</span>
             </div>
           </div>
         </div>
