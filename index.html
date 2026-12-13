@@ -59,9 +59,10 @@
       background: var(--selection);
     }
 
+    /* CRITICAL: use overflow-x: clip (NOT hidden) so position: sticky on .nav never breaks on scroll */
     html {
       scroll-behavior: smooth;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -72,7 +73,7 @@
       font-size: 14.5px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -451,11 +452,6 @@
       border-color: var(--fg-sec);
     }
 
-    .ext-link.live {
-      color: var(--accent-blue);
-      border-color: color-mix(in srgb, var(--accent-blue) 38%, var(--border));
-    }
-
     /* Inner Inspector Tabs */
     .tab-strip {
       display: flex;
@@ -567,18 +563,30 @@
     .code-block .c-kw { color: var(--accent-blue); }
     .code-block .c-ok { color: var(--accent-green); }
 
-    .preview-frame {
+    /* Intentional framed preview container for Dark + Light Modes */
+    .preview-figure {
       border: 1px solid var(--border);
-      border-radius: 5px;
+      border-radius: 6px;
       overflow: hidden;
-      background: var(--bg-code);
+      background: var(--bg-panel);
+      padding: 8px;
       margin-bottom: 14px;
     }
 
-    .preview-frame img {
+    .preview-figure img {
       display: block;
       width: 100%;
       height: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .preview-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--fg-sec);
+      padding: 8px 4px 2px;
+      line-height: 1.45;
     }
 
     .tag-row {
@@ -597,7 +605,7 @@
       border-radius: 4px;
     }
 
-    /* 2-Column Split Grid for Projects 3 & 4 — Top-aligned body + Bottom-pinned tags */
+    /* 2-Column Split Grid for Projects 3 & 4 */
     .repo-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -861,7 +869,7 @@
         padding: 12px 15px;
       }
 
-      /* Stacked Mobile Card Layout for #awards Table */
+      /* Clean, uniform Stacked Mobile Card Layout for #awards Table (zero awkward organizer wrap on Row 6) */
       .ledger-table,
       .ledger-table tbody {
         display: block;
@@ -874,7 +882,8 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px 8px;
+        justify-content: space-between;
+        gap: 4px 8px;
         padding: 14px 15px;
         border-bottom: 1px solid var(--border);
       }
@@ -887,32 +896,35 @@
         border-bottom: none;
         width: auto;
       }
-      .ledger-table td.col-year {
+      .ledger-table td.col-award {
         order: 1;
         width: auto;
-        font-weight: 600;
       }
-      .ledger-table td.col-award {
+      .ledger-table td.col-year {
         order: 2;
         width: auto;
+        font-weight: 600;
+        text-align: right;
       }
       .ledger-table td.col-org {
         order: 3;
-        width: auto;
-        margin-left: auto;
+        flex: 0 0 100%;
+        width: 100%;
         font-size: 11px;
+        color: var(--fg-muted);
         white-space: normal;
-        text-align: right;
+        text-align: left;
+        margin-top: 2px;
       }
       .ledger-table td.col-scope {
         order: 4;
         flex: 0 0 100%;
         width: 100%;
-        margin-top: 4px;
+        margin-top: 2px;
       }
     }
 
-    @media screen and (max-width: 430px) {
+    @media screen and (max-width: 480px) {
       .filter-group {
         width: 100%;
         display: grid;
@@ -1075,7 +1087,7 @@
         line-height: 1.24;
       }
       .kv-row {
-        grid-template-columns: 145px 1fr;
+        grid-template-columns: 148px 1fr;
       }
       .kv-key, .kv-val {
         padding: 4px 8px;
@@ -1129,7 +1141,7 @@
       </div>
 
       <p class="bio">
-        First-year <strong>Computer Engineering &amp; Digital Technology (CEDT)</strong> student building idempotent Medallion Lakehouse pipelines, strictly typed LLM extraction systems, and leakage-free analytical models. National software competition awardee (<strong>NSC 2025 Project Lead</strong>), <strong>2&times; 1st Place</strong> winner in web engineering &amp; embedded control, and <strong>Top-10 / Top-15</strong> finisher across national Big Data, AI, and smart-transit hackathons.
+        <strong>Computer Engineering &amp; Digital Technology (CEDT)</strong> undergraduate building idempotent Medallion Lakehouse pipelines, strictly typed LLM extraction systems, and leakage-free analytical models. National software competition awardee (<strong>NSC 2025 Project Lead</strong>), <strong>2&times; 1st Place</strong> winner in web engineering &amp; embedded control, and <strong>Top-10 / Top-15</strong> finisher across national Big Data, AI, and smart-transit hackathons.
       </p>
 
       <div class="action-row">
@@ -1154,15 +1166,15 @@
         </div>
         <div class="filter-group" role="tablist" aria-label="Filter projects">
           <button class="filter-btn active" data-filter="all" type="button">all [4]</button>
-          <button class="filter-btn" data-filter="data" type="button">data / lakehouse</button>
-          <button class="filter-btn" data-filter="ai" type="button">applied ai / bi</button>
-          <button class="filter-btn" data-filter="ml" type="button">scraping / ml</button>
+          <button class="filter-btn" data-filter="de" type="button">data engineering</button>
+          <button class="filter-btn" data-filter="aiml" type="button">applied ai &amp; ml</button>
+          <button class="filter-btn" data-filter="bi" type="button">bi &amp; ingestion</button>
         </div>
       </div>
 
       <div class="repo-stack">
         <!-- Project 1: Flagship Banking Lakehouse -->
-        <article class="repo-panel" data-cat="data ai">
+        <article class="repo-panel" data-cat="de">
           <div class="repo-header">
             <div>
               <div class="repo-path">Ninnjoes / <span>enterprise-banking-lakehouse-etl</span></div>
@@ -1200,7 +1212,7 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
   │     └── 485,000 unique events (15,000 late duplicates removed) | fixture: 16 unique
   │
   ├─► <span class="c-ok">data/silver/silver_transactions.parquet</span>
-  │     └── 475,414 valid rows (98.02% DQ pass) | fixture: 13 valid (81.25% post-dedup)
+  │     └── 475,414 valid rows (98.02% post-dedup DQ pass) | fixture: 13 valid (81.25%)
   ├─► data/quarantine/quarantine_transactions.parquet
   │     └──   9,586 isolated (NULL ID, &lt;=0 THB, Orphan FK) | fixture: 3 quarantined
   │
@@ -1231,25 +1243,24 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
             <div class="tag-row">
               <span class="tag">Python 3</span>
               <span class="tag">DuckDB / SQL</span>
-              <span class="tag">Apache Parquet</span>
+              <span class="tag">Parquet</span>
               <span class="tag">SCD Type 2</span>
               <span class="tag">PySpark</span>
-              <span class="tag">Apache Airflow</span>
+              <span class="tag">Airflow</span>
               <span class="tag">unittest</span>
             </div>
           </div>
         </article>
 
         <!-- Project 2: AI Product Spec Extractor -->
-        <article class="repo-panel" data-cat="ai">
+        <article class="repo-panel" data-cat="aiml bi">
           <div class="repo-header">
             <div>
               <div class="repo-path">Ninnjoes / <span>ai-product-spec-extractor</span></div>
               <h3 class="repo-title">AI Product Spec Extractor &amp; Interactive BI Dashboard</h3>
             </div>
             <div class="repo-meta-right">
-              <span class="ci-status">&#9679; 100% schema valid (100 SKUs)</span>
-              <a class="ext-link live" href="https://ai-appuct-spec-extractor-vi6rt6iwmnjgmaqfv9bwtu.streamlit.app/" target="_blank" rel="noopener">live app &#8599;</a>
+              <span class="ci-status">&#9679; 100% schema valid (100-SKU eval)</span>
               <a class="ext-link" href="https://github.com/Ninnjoes/ai-product-spec-extractor" target="_blank" rel="noopener">source &#8599;</a>
             </div>
           </div>
@@ -1263,11 +1274,11 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           <div class="repo-body">
             <div class="tab-pane active" id="p2-overview">
               <p class="repo-summary">
-                Batched LLM extraction pipeline and deployed BI application converting noisy Thai e-commerce SKU listings into strictly validated hardware specifications and brand pricing analytics.
+                Batched LLM extraction pipeline and interactive BI dashboard converting noisy Thai e-commerce SKU listings into strictly validated hardware specifications and brand pricing analytics.
               </p>
               <ul class="spec-list">
-                <li><strong>Typed LLM Guardrails &amp; 100-SKU Benchmark:</strong> Enforces <strong>Pydantic v2</strong> numeric bounds (<code>gt=0</code>), domain literals, and unit normalizers (<code>1TB &rarr; 1024 GB</code>), achieving <strong>100.0% schema validity</strong> and <strong>100.0% field accuracy</strong> across 100 audited SKUs (600 slots; <strong>+11.0%</strong> screen-size accuracy over a regex baseline on ambiguous chassis codes like <code>ROG STRIX G16 G614PM</code>).</li>
-                <li><strong>Throughput Economics &amp; BI Frontend:</strong> Batches <code>batch_size=20</code> SKUs with exponential-backoff retries—cutting HTTP round-trips by <strong>95%</strong> (<strong>50 calls / ~$0.028 per 1,000 SKUs</strong>)—paired with a live <strong>Streamlit + Plotly</strong> dashboard and multi-sheet <code>OpenPyXL</code> export.</li>
+                <li><strong>Typed LLM Guardrails &amp; 100-SKU Benchmark:</strong> Enforces <strong>Pydantic v2</strong> numeric bounds (<code>gt=0</code>), domain literals, and unit normalizers (<code>1TB &rarr; 1024 GB</code>), achieving <strong>100% schema validity and 100% exact-match accuracy</strong> on a 100-SKU Thai IT benchmark (600 slots; <strong>+11.0%</strong> screen-size gain over regex on ambiguous chassis codes like <code>ROG STRIX G16 G614PM</code>).</li>
+                <li><strong>Throughput Economics &amp; BI Frontend:</strong> Batches <code>batch_size=20</code> SKUs with exponential-backoff retries—cutting HTTP round-trips by <strong>95%</strong> (<strong>50 API calls / ~$0.028 per 1,000 SKUs</strong>)—paired with a public BYOK <strong>Streamlit + Plotly</strong> dashboard and multi-sheet <code>OpenPyXL</code> export.</li>
               </ul>
             </div>
 
@@ -1283,15 +1294,16 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
             </div>
 
             <div class="tab-pane" id="p2-preview">
-              <div class="preview-frame">
-                <img src="assets/spec-extractor-preview.png" alt="AI Product Spec Extractor interactive Streamlit and Plotly dashboard showing 100 enriched Thai IT SKUs across 8 brands" loading="lazy" />
-              </div>
+              <figure class="preview-figure">
+                <img src="assets/spec-extractor-preview.png" alt="Interactive Streamlit + Plotly BI dashboard — 100 enriched Thai IT SKUs across 8 brands" loading="lazy" />
+                <figcaption class="preview-caption">Interactive Streamlit + Plotly BI dashboard &mdash; 100 enriched Thai IT SKUs across 8 brands</figcaption>
+              </figure>
             </div>
 
             <div class="tag-row">
               <span class="tag">Python 3</span>
-              <span class="tag">Google Gemini API</span>
-              <span class="tag">Pydantic v2</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">Pydantic (v2)</span>
               <span class="tag">Streamlit</span>
               <span class="tag">Plotly</span>
               <span class="tag">Pandas / OpenPyXL</span>
@@ -1301,7 +1313,7 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
 
         <!-- Projects 3 & 4: Top- & Bottom-Aligned 2-Column Split -->
         <div class="repo-split">
-          <article class="repo-panel" data-cat="data ml">
+          <article class="repo-panel" data-cat="de bi">
             <div class="repo-header">
               <div>
                 <div class="repo-path">Ninnjoes / <span>python-web-scraping-pipelines</span></div>
@@ -1314,7 +1326,7 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
                 Resilient static HTML and headless-browser extraction workflows converting multi-page web catalogs into clean analytical Excel workbooks.
               </p>
               <ul class="spec-list">
-                <li>Crawls paginated e-commerce catalogs (<strong>up to 1,000 book SKUs across 50 pages</strong> + detail sub-pages via <code>BeautifulSoup4</code>) and JS-rendered feeds (<strong>100 records across 10 pages</strong> via headless <strong>Playwright</strong>).</li>
+                <li>Crawls multi-page static catalogs (<strong>1,000+ SKUs across 50 paginated listings</strong> and product detail sub-pages via <code>BeautifulSoup4</code>) and dynamic JS feeds (<strong>100 records across 10 pages</strong> via headless <strong>Playwright</strong>).</li>
                 <li>Enforces <code>wait_for_selector</code>, 10s timeouts, 0.2s rate-limiting, and Regex currency/stock normalization into multi-sheet <code>OpenPyXL</code> reports.</li>
               </ul>
               <div class="tag-row">
@@ -1327,7 +1339,7 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
             </div>
           </article>
 
-          <article class="repo-panel" data-cat="ml">
+          <article class="repo-panel" data-cat="aiml">
             <div class="repo-header">
               <div>
                 <div class="repo-path">Ninnjoes / <span>data-science-portfolio</span></div>
@@ -1482,15 +1494,15 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
 
       <div class="kv-block">
         <div class="kv-row">
-          <div class="kv-key">Aug 2025 &ndash; Present<br />Bangkok, TH</div>
+          <div class="kv-key">Aug 2025 &ndash; Present<br />Expected 2029 &middot; BKK</div>
           <div class="kv-val">
             <div class="edu-head">
               <strong>Chulalongkorn University</strong>
-              <span class="gpa-badge">Year 1 &middot; B.Eng. CEDT</span>
+              <span class="gpa-badge">Aug 2025 &ndash; Present (Expected 2029)</span>
             </div>
             <div>B.Eng. in Computer Engineering &amp; Digital Technology (CEDT &mdash; Industry Sandbox Program)</div>
             <div style="font-size: 12.5px; margin-top: 4px; color: var(--fg-muted);">
-              Relevant Coursework: Computer Programming (Python/C++), Data Structures &amp; Algorithms, Relational Databases &amp; SQL, Applied AI.
+              Coursework: Computer Programming (Python/C++), Data Structures &amp; Algorithms, Relational Databases &amp; SQL, Applied AI.
             </div>
           </div>
         </div>
@@ -1524,15 +1536,15 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           <div class="kv-key">Core Data &amp; Lakehouse</div>
           <div class="kv-val">
             <div class="stack-pills">
-              <span class="tag">Python 3</span>
-              <span class="tag">ANSI SQL (Window Functions, CTEs)</span>
+              <span class="tag">Python</span>
+              <span class="tag">SQL (Window, CTE)</span>
               <span class="tag">DuckDB</span>
-              <span class="tag">Apache Parquet</span>
-              <span class="tag">Medallion ETL/ELT</span>
+              <span class="tag">Parquet</span>
+              <span class="tag">Medallion ETL</span>
               <span class="tag">Star Schema</span>
               <span class="tag">SCD Type 2</span>
               <span class="tag">PySpark</span>
-              <span class="tag">Apache Airflow</span>
+              <span class="tag">Airflow</span>
             </div>
           </div>
         </div>
@@ -1540,8 +1552,8 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           <div class="kv-key">Applied AI, BI &amp; Ingestion</div>
           <div class="kv-val">
             <div class="stack-pills">
-              <span class="tag">Google Gemini API</span>
-              <span class="tag">Pydantic (Structured Outputs)</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">Pydantic (v2)</span>
               <span class="tag">Scikit-Learn</span>
               <span class="tag">Pandas</span>
               <span class="tag">Streamlit</span>
@@ -1556,7 +1568,7 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           <div class="kv-key">Engineering Tooling &amp; Web</div>
           <div class="kv-val">
             <div class="stack-pills">
-              <span class="tag">Git / GitHub</span>
+              <span class="tag">Git/GitHub</span>
               <span class="tag">Unit &amp; Idempotency Testing</span>
               <span class="tag">Linux CLI</span>
               <span class="tag">HTML5</span>
@@ -1567,7 +1579,7 @@ data/bronze/*.csv (500,000 raw drops | 18-row fixture + branches + SCD2 history)
           </div>
         </div>
         <div class="kv-row">
-          <div class="kv-key">Cloud &amp; Embedded (Familiar)</div>
+          <div class="kv-key">Familiar (Cloud / CV / IoT)</div>
           <div class="kv-val">
             <div class="stack-pills familiar">
               <span class="tag">AWS (S3, Redshift)</span>
